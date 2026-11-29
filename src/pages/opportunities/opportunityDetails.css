@@ -71,7 +71,7 @@
 .od-score-track { stroke: #ffffff26; stroke-width: 5.55556px; }
 .od-score-progress { stroke: #34d399; stroke-width: 6.11111px; filter: drop-shadow(0 0 3px #34d39980); }
 .od-score-value { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-.od-score strong { font-family: Outfit, Inter, sans-serif; font-size: 20px; font-weight: 800; line-height: 20px; letter-spacing: -.5px; }
+.od-score strong { font-family: Inter, system-ui, sans-serif; font-size: 20px; font-weight: 800; line-height: 20px; letter-spacing: -.5px; }
 .od-score span { margin-top: 2px; color: #6ee7b7; font-size: 9px; font-weight: 700; line-height: 14px; letter-spacing: .45px; }
 .od-about { display: flex; flex-direction: column; gap: 15px; }
 .od-about-heading { display: flex; align-items: center; gap: 12px; }

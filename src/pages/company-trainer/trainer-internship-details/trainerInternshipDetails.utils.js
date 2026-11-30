@@ -7,7 +7,10 @@ export const dateLabel = (value) =>
   }).format(new Date(value));
 
 import { fullName } from "../../../components/internship/internship.utils";
-export { humanize, fullName } from "../../../components/internship/internship.utils";
+export {
+  humanize,
+  fullName,
+} from "../../../components/internship/internship.utils";
 
 export function uniqueUniversities(assignments) {
   return [
@@ -18,7 +21,8 @@ export function uniqueUniversities(assignments) {
 }
 
 export function buildInternshipReport(internship) {
-  const { header, stats, about, overview, students, tasks, capacity } = internship;
+  const { header, stats, about, overview, students, tasks, capacity } =
+    internship;
   const progress = stats.internshipProgress;
 
   return [

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { Footer } from "../../layout/Footer";
 import { Button } from "../../components/common/Button";
 import logo from "../../assets/logo.svg";
-import passwordUpdatedImage from "../../assets/passwordUpdated.png";
+import passwordUpdatedImage from "../../assets/passwordUpdated.webp";
 
 export function SuccessPasswordReset() {
   const [countdown, setCountdown] = useState(5);

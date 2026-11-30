@@ -9,7 +9,7 @@ import { Label } from "../../components/common/Label";
 import { MailIcon } from "../../components/common/Icons";
 import { authAPI } from "../../services/api";
 import logo from "../../assets/logo.svg";
-import forgotPasswordImage from "../../assets/forgotPassword.png";
+import forgotPasswordImage from "../../assets/forgotPassword.webp";
 
 export function ForgotPasswordPage() {
   const [email, setEmail] = useState("");

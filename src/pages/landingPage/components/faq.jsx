@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AnimateOnScroll from "./animateOnScroll";
 import { faqs } from "../data/landingPageData";
+import { ChevronDownIcon } from "../../../components/landing/LandingIcons";
 
 const FAQItem = ({ question, answer, isOpen, onToggle }) => (
   <div
@@ -24,19 +25,9 @@ const FAQItem = ({ question, answer, isOpen, onToggle }) => (
           className="ml-4 flex-shrink-0 transition-transform duration-300"
           style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
         >
-          <svg
+          <ChevronDownIcon
             className={`w-5 h-5 transition-colors duration-200 ${isOpen ? "text-[#2563EB]" : "text-[#9CA3AF] group-hover:text-[#2563EB]"}`}
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M19 9l-7 7-7-7"
-            />
-          </svg>
+          />
         </span>
       </button>
     </h3>

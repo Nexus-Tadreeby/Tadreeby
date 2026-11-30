@@ -6,8 +6,9 @@ import { Button } from "../../components/common/Button";
 import { ArrowLeft } from "../../components/common/Icons";
 import { authAPI } from "../../services/api";
 import logo from "../../assets/logo.svg";
-import checkEmailImage from "../../assets/checkEmail.png";
+import checkEmailImage from "../../assets/checkEmail.webp";
 import { Link } from "react-router-dom";
+import LazyImage from "../../components/LazyImage";
 
 export function CheckEmailPage() {
   const [otp, setOtp] = useState(["", "", "", "", "", ""]);
@@ -192,11 +193,21 @@ export function CheckEmailPage() {
           </div>
           {/* Check Email Icon - Fixed size */}
           <div className="flex justify-center mb-4 animate-float-slow">
-            <img
+            <LazyImage
+              src={checkEmailImage}
+              alt=""
+              w={180}
+              h={120}
+              priority
+              placeholder="skeleton"
+              fit="contain"
+              className="object-contain drop-shadow-md"
+            />
+            {/* <img
               src={checkEmailImage}
               alt="Check Email"
               className="w-[180px] h-[120px] object-contain drop-shadow-md"
-            />
+            /> */}
           </div>
           <h1 className="font-['Inter'] font-extrabold text-[26px] leading-[31px] text-center text-[#111827] mb-1">
             Check Your Email

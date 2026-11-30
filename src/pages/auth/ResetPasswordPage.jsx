@@ -9,7 +9,8 @@ import { Label } from "../../components/common/Label";
 import { LockIcon, EyeIcon, CheckIcon } from "../../components/common/Icons";
 import { authAPI } from "../../services/api";
 import logo from "../../assets/logo.svg";
-import resetPasswordImage from "../../assets/resetPassword.png";
+import resetPasswordImage from "../../assets/resetPassword.webp";
+import LazyImage from "../../components/LazyImage";
 
 export function ResetPasswordPage() {
   const [newPassword, setNewPassword] = useState("");
@@ -148,11 +149,21 @@ export function ResetPasswordPage() {
 
           {/* Lock Icon */}
           <div className="flex justify-center mb-4 animate-float-slow">
-            <img
+              <LazyImage
+                src={resetPasswordImage}
+                alt=""
+                w={180}
+                h={120}
+                priority
+                placeholder="skeleton"
+                fit="contain"
+                className="mx-auto drop-shadow-xl"
+              />
+            {/* <img
               src={resetPasswordImage}
               alt="Reset Password"
               className="w-[180px] h-[120px] object-contain drop-shadow-md"
-            />
+            /> */}
           </div>
 
           <h1 className="font-['Inter'] font-extrabold text-[26px] leading-[31px] text-center text-[#111827] mb-1">

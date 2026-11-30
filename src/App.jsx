@@ -5,7 +5,7 @@ import { ProtectedRoute } from "./routes/ProtectedRoute";
 // Public pages: each one is its own chunk, fetched only when its route is hit.
 // Landing and Authentication code never end up in the entry bundle (or in each
 // other's chunk, except for genuinely shared modules such as Footer/Button).
-const LandingPage = lazy(() => import("./pages/LandingPage"));
+const LandingPage = lazy(() => import("./pages/landingPage/LandingPage"));
 const LoginPage = lazy(() =>
   import("./pages/auth/LoginPage").then((m) => ({ default: m.LoginPage })),
 );
@@ -39,24 +39,16 @@ const RoleLayout = lazy(() => import("./layout/RoleLayout"));
 const SuperAdminDashboard = lazy(
   () => import("./pages/superAdmin/SuperAdminDashboard"),
 );
-const Universities = lazy(
-  () => import("./pages/superAdmin/Universities"),
-);
+const Universities = lazy(() => import("./pages/superAdmin/Universities"));
 const Companies = lazy(() => import("./pages/superAdmin/Companies"));
 // import UsersPage from "./pages/superAdmin/UsersPage";
 // import SystemLogsPage from "./pages/superAdmin/SystemLogsPage";
 // import SuperAdminProfile from "./pages/superAdmin/SuperAdminProfile";
 
-const StudentDashboard = lazy(
-  () => import("./pages/student/StudentDashboard"),
-);
-const StudentProfile = lazy(
-  () => import("./pages/student/StudentProfile"),
-);
+const StudentDashboard = lazy(() => import("./pages/student/StudentDashboard"));
+const StudentProfile = lazy(() => import("./pages/student/StudentProfile"));
 const Settings = lazy(() => import("./components/common/pagesAssets/Settings"));
-const Internships = lazy(
-  () => import("./pages/opportunities/opportunities"),
-);
+const Internships = lazy(() => import("./pages/opportunities/opportunities"));
 const InternshipDetails = lazy(
   () => import("./pages/opportunities/OpportunityDetails"),
 );
@@ -66,31 +58,21 @@ const TermsAndPrivacyPage = lazy(() => import("./pages/TermsAndPrivacyPage"));
 const MyInternship = lazy(
   () => import("./pages/student/internship/my-internship"),
 );
-const StudentChats = lazy(
-  () => import("./pages/student/studentChats"),
-);
+const StudentChats = lazy(() => import("./pages/student/studentChats"));
 const Attendance = lazy(() => import("./pages/student/Attendance"));
 const UniversityAdminDashboard = lazy(
   () => import("./pages/university-admin/UniversityAdminDashboard"),
 );
-const StudentTasks = lazy(
-  () => import("./pages/student/StudentTasks"),
-);
+const StudentTasks = lazy(() => import("./pages/student/StudentTasks"));
 const CompanyDashboard = lazy(
   () => import("./pages/company-admin/companyDashboard"),
 );
 const CreateOpportunity = lazy(
   () => import("./pages/company-admin/CreateOpportunity"),
 );
-const CreateTrainer = lazy(
-  () => import("./pages/company-admin/CreateTrainer"),
-);
-const Opportunities = lazy(
-  () => import("./pages/company-admin/Opportunities"),
-);
-const Trainers = lazy(
-  () => import("./pages/company-admin/Trainers"),
-);
+const CreateTrainer = lazy(() => import("./pages/company-admin/CreateTrainer"));
+const Opportunities = lazy(() => import("./pages/company-admin/Opportunities"));
+const Trainers = lazy(() => import("./pages/company-admin/Trainers"));
 const TrainerDashboard = lazy(
   () => import("./pages/company-trainer/TrainerDashboard"),
 );

@@ -76,23 +76,54 @@ function InternshipSkeleton() {
 
 function ContactCard({ title, people, company, trainer = false }) {
   return (
-    <section className={`student-sidebar-card student-contact-card${trainer ? " student-contact-card-trainer" : ""}`} aria-label={title}>
+    <section
+      className={`student-sidebar-card student-contact-card${trainer ? " student-contact-card-trainer" : ""}`}
+      aria-label={title}
+    >
       <h2 className="student-widget-label">{title}</h2>
-      {people.length ? <div className="student-contact-list">
-        {people.map((person, index) => <div className="student-contact-row" key={person.id ?? index}>
-          <Avatar person={person} className={`student-contact-avatar${trainer ? " student-contact-avatar-trainer" : ""}`} />
-          <div className="student-contact-copy">
-            <h3>{fullName(person) || person.name || "Contact"}</h3>
-            {trainer ? <><p className="student-contact-company">{company}</p><p>Trainer</p></> : <>
-              {person.department && <p>{person.department}</p>}
-              <p className="student-contact-role">{person.role || universityName(person.university) || "University Supervisor"}</p>
-            </>}
-          </div>
-          {trainer && <Link className="student-contact-chat" to="/student/chats" aria-label="Open trainer chat">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C7.029 3 3 6.582 3 11c0 2.2 1.033 4.19 2.75 5.65L5 20l3.59-1.8c1.04.39 2.2.6 3.41.6 4.971 0 9-3.582 9-8S16.971 3 12 3Z" /></svg>
-          </Link>}
-        </div>)}
-      </div> : <p className="student-widget-empty">Not assigned yet.</p>}
+      {people.length ? (
+        <div className="student-contact-list">
+          {people.map((person, index) => (
+            <div className="student-contact-row" key={person.id ?? index}>
+              <Avatar
+                person={person}
+                className={`student-contact-avatar${trainer ? " student-contact-avatar-trainer" : ""}`}
+              />
+              <div className="student-contact-copy">
+                <h3>{fullName(person) || person.name || "Contact"}</h3>
+                {trainer ? (
+                  <>
+                    <p className="student-contact-company">{company}</p>
+                    <p>Trainer</p>
+                  </>
+                ) : (
+                  <>
+                    {person.department && <p>{person.department}</p>}
+                    <p className="student-contact-role">
+                      {person.role ||
+                        universityName(person.university) ||
+                        "University Supervisor"}
+                    </p>
+                  </>
+                )}
+              </div>
+              {trainer && (
+                <Link
+                  className="student-contact-chat"
+                  to="/student/chats"
+                  aria-label="Open trainer chat"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3C7.029 3 3 6.582 3 11c0 2.2 1.033 4.19 2.75 5.65L5 20l3.59-1.8c1.04.39 2.2.6 3.41.6 4.971 0 9-3.582 9-8S16.971 3 12 3Z" />
+                  </svg>
+                </Link>
+              )}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="student-widget-empty">Not assigned yet.</p>
+      )}
     </section>
   );
 }
@@ -157,7 +188,10 @@ function ActiveTasks({ tasks }) {
                       )}
                     </div>
                     <p className="active-task-deadline">
-                      Due: {validDeadline ? `${deadline.toLocaleDateString("en", { weekday: "long", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })} at ${deadline.toLocaleTimeString("en", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" })} UTC` : "No deadline"}
+                      Due:{" "}
+                      {validDeadline
+                        ? `${deadline.toLocaleDateString("en", { weekday: "long", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })} at ${deadline.toLocaleTimeString("en", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "UTC" })} UTC`
+                        : "No deadline"}
                     </p>
                   </div>
                 </div>
@@ -180,12 +214,15 @@ function ActiveTasks({ tasks }) {
                       >
                         <div className="student-rubric-copy">
                           <h5>{criterion.title || criterion.name}</h5>
-                          {criterion.description && <p>{criterion.description}</p>}
+                          {criterion.description && (
+                            <p>{criterion.description}</p>
+                          )}
                         </div>
                         {(criterion.weight ?? criterion.weightPercent) !=
                           null && (
                           <strong>
-                            {criterion.weight ?? criterion.weightPercent}<span>%</span>
+                            {criterion.weight ?? criterion.weightPercent}
+                            <span>%</span>
                           </strong>
                         )}
                       </div>
@@ -199,9 +236,20 @@ function ActiveTasks({ tasks }) {
               </div>
               <div className="active-task-footer">
                 <div className="student-task-submission">
-                  {recentSubmitters.length > 0 && <div className="active-task-avatars" aria-label="Latest submitters">
-                    {recentSubmitters.map((person) => <Avatar key={person.id} person={person} className="active-task-avatar" />)}
-                  </div>}
+                  {recentSubmitters.length > 0 && (
+                    <div
+                      className="active-task-avatars"
+                      aria-label="Latest submitters"
+                    >
+                      {recentSubmitters.map((person) => (
+                        <Avatar
+                          key={person.id}
+                          person={person}
+                          className="active-task-avatar"
+                        />
+                      ))}
+                    </div>
+                  )}
                   <p>
                     {submitted
                       ? "Your submission has been received."
@@ -230,17 +278,34 @@ function ActiveTasks({ tasks }) {
 
 function AcademicPartnerIcon({ size = 17, ...props }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      <path d="M2.5 13.3333V7.5H4.16667V13.3333H2.5ZM7.5 13.3333V7.5H9.16667V13.3333H7.5ZM0 16.6667V15H16.6667V16.6667H0ZM12.5 13.3333V7.5H14.1667V13.3333H12.5ZM0 5.83333V4.16667L8.33333 0L16.6667 4.16667V5.83333H0ZM3.70833 4.16667H8.33333H12.9583H3.70833ZM3.70833 4.16667H12.9583L8.33333 1.875L3.70833 4.16667Z" fill="#004AC6" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 17 17"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <path
+        d="M2.5 13.3333V7.5H4.16667V13.3333H2.5ZM7.5 13.3333V7.5H9.16667V13.3333H7.5ZM0 16.6667V15H16.6667V16.6667H0ZM12.5 13.3333V7.5H14.1667V13.3333H12.5ZM0 5.83333V4.16667L8.33333 0L16.6667 4.16667V5.83333H0ZM3.70833 4.16667H8.33333H12.9583H3.70833ZM3.70833 4.16667H12.9583L8.33333 1.875L3.70833 4.16667Z"
+        fill="#004AC6"
+      />
     </svg>
   );
 }
 
 function OverviewItem({ icon: Icon, label, children, className = "" }) {
-  return <div className={`student-overview-row ${className}`}>
-    <span className="student-overview-icon"><Icon size={17} aria-hidden="true" /></span>
-    <div className="student-overview-copy"><h3>{label}</h3><div>{children}</div></div>
-  </div>;
+  return (
+    <div className={`student-overview-row ${className}`}>
+      <span className="student-overview-icon">
+        <Icon size={17} aria-hidden="true" />
+      </span>
+      <div className="student-overview-copy">
+        <h3>{label}</h3>
+        <div>{children}</div>
+      </div>
+    </div>
+  );
 }
 
 function InternshipContent({ internship: data }) {
@@ -361,7 +426,9 @@ function InternshipContent({ internship: data }) {
             className="technical-scope-card"
             icon={TechnicalScopeIcon}
             subtitle="Technical architecture and learning objectives"
-            action={<span className="engineering-badge">Engineering Track</span>}
+            action={
+              <span className="engineering-badge">Engineering Track</span>
+            }
           >
             <p className="technical-scope-description whitespace-pre-line">
               {data.description || empty}
@@ -390,18 +457,16 @@ function InternshipContent({ internship: data }) {
               <ul className="learning-objectives">
                 {data.objectives.map((objective, index) => (
                   <li className="learning-objective" key={index}>
-                    <span className="learning-objective-check"><Check size={16} aria-hidden="true" /></span>
+                    <span className="learning-objective-check">
+                      <Check size={16} aria-hidden="true" />
+                    </span>
                     <div className="learning-objective-copy">
                       <h4>
                         {typeof objective === "string"
                           ? objective
                           : objective.title}
                       </h4>
-                      {objective.description && (
-                        <p>
-                          {objective.description}
-                        </p>
-                      )}
+                      {objective.description && <p>{objective.description}</p>}
                     </div>
                   </li>
                 ))}
@@ -425,16 +490,28 @@ function InternshipContent({ internship: data }) {
             )}
           </Panel>
           <ActiveTasks tasks={data.activeTasks} />
-          <section className="student-attendance-card" aria-labelledby="student-attendance-title">
+          <section
+            className="student-attendance-card"
+            aria-labelledby="student-attendance-title"
+          >
             <header className="student-attendance-heading">
               <div className="student-attendance-intro">
-                <span className="student-attendance-icon"><CalendarDays size={18} aria-hidden="true" /></span>
+                <span className="student-attendance-icon">
+                  <CalendarDays size={18} aria-hidden="true" />
+                </span>
                 <div>
-                  <h2 id="student-attendance-title">Attendance &amp; Training Hours</h2>
-                  <p>Your logged attendance, QR check-ins, and training timesheet records.</p>
+                  <h2 id="student-attendance-title">
+                    Attendance &amp; Training Hours
+                  </h2>
+                  <p>
+                    Your logged attendance, QR check-ins, and training timesheet
+                    records.
+                  </p>
                 </div>
               </div>
-              <Link className="student-attendance-link" to="/attendance">View Attendance <ArrowUpRight size={12} /></Link>
+              <Link className="student-attendance-link" to="/attendance">
+                View Attendance <ArrowUpRight size={12} />
+              </Link>
             </header>
             <div className="student-attendance-progress">
               <div className="student-attendance-summary">
@@ -443,11 +520,15 @@ function InternshipContent({ internship: data }) {
                   training hours completed
                 </strong>
                 <span className="student-attendance-badge">
-                  {data.hoursProgress === null ? "Not available" : `${data.hoursProgress}% Completed`}
+                  {data.hoursProgress === null
+                    ? "Not available"
+                    : `${data.hoursProgress}% Completed`}
                 </span>
               </div>
               <p className="student-attendance-pace">
-                {data.hoursPerWeek != null ? `Scheduled pace: ${Number(data.hoursPerWeek).toFixed(1)} hrs/week · ` : ""}
+                {data.hoursPerWeek != null
+                  ? `Scheduled pace: ${Number(data.hoursPerWeek).toFixed(1)} hrs/week · `
+                  : ""}
                 Target completion date: {dateLabel(data.endDate)}
               </p>
               <ProgressBar
@@ -456,25 +537,51 @@ function InternshipContent({ internship: data }) {
               />
             </div>
           </section>
-          <section className="student-performance-card" aria-labelledby="student-performance-title">
+          <section
+            className="student-performance-card"
+            aria-labelledby="student-performance-title"
+          >
             <header className="student-performance-heading">
-              <span className="student-performance-icon"><Sparkles size={20} aria-hidden="true" /></span>
+              <span className="student-performance-icon">
+                <Sparkles size={20} aria-hidden="true" />
+              </span>
               <div>
-                <h2 id="student-performance-title">Performance &amp; AI Insights</h2>
-                <p>Track your evaluation scores, skill development, and available performance insights.</p>
+                <h2 id="student-performance-title">
+                  Performance &amp; AI Insights
+                </h2>
+                <p>
+                  Track your evaluation scores, skill development, and available
+                  performance insights.
+                </p>
               </div>
             </header>
             <div className="student-performance-grid">
-              <div className="student-performance-gauge" data-empty={data.score === null}>
-                <div className="student-performance-ring" aria-label={data.score === null ? "Overall score not available" : `Overall score: ${data.score} out of 100`}>
+              <div
+                className="student-performance-gauge"
+                data-empty={data.score === null}
+              >
+                <div
+                  className="student-performance-ring"
+                  aria-label={
+                    data.score === null
+                      ? "Overall score not available"
+                      : `Overall score: ${data.score} out of 100`
+                  }
+                >
                   <strong>{data.score ?? "—"}</strong>
                   <span>/ 100</span>
                 </div>
-                <span className="student-performance-rating">{data.score === null ? "Awaiting evaluation" : "Overall score"}</span>
+                <span className="student-performance-rating">
+                  {data.score === null
+                    ? "Awaiting evaluation"
+                    : "Overall score"}
+                </span>
                 <p>Average evaluation score</p>
               </div>
               {data.skills.length ? (
-                <div className="student-performance-skills"><SkillBars skills={data.skills} /></div>
+                <div className="student-performance-skills">
+                  <SkillBars skills={data.skills} />
+                </div>
               ) : (
                 <p className="student-performance-empty">
                   Your skill breakdown will appear after your trainer publishes
@@ -483,92 +590,212 @@ function InternshipContent({ internship: data }) {
               )}
             </div>
             <div className="student-performance-insight">
-              <span className="student-performance-insight-icon"><Sparkles size={17} aria-hidden="true" /></span>
+              <span className="student-performance-insight-icon">
+                <Sparkles size={17} aria-hidden="true" />
+              </span>
               <div className="student-performance-insight-copy">
                 <div className="student-performance-insight-heading">
                   <h3>AI Performance Insight</h3>
                   {data.insight && <span>Automated Audit</span>}
                 </div>
-                <p>{data.insight || "No performance insight is available yet."}</p>
-                {data.insightRecommendations && <p className="mt-2"><strong>Recommendations: </strong>{data.insightRecommendations}</p>}
+                <p>
+                  {data.insight || "No performance insight is available yet."}
+                </p>
+                {data.insightRecommendations && (
+                  <p className="mt-2">
+                    <strong>Recommendations: </strong>
+                    {data.insightRecommendations}
+                  </p>
+                )}
               </div>
             </div>
           </section>
-          <Panel title="Training Logistics & Physical Schedule" subtitle="Training attendance, working hours, facilities, and academic partners." icon={MapPin} className="logistics-card student-logistics-card">
+          <Panel
+            title="Training Logistics & Physical Schedule"
+            subtitle="Training attendance, working hours, facilities, and academic partners."
+            icon={MapPin}
+            className="logistics-card student-logistics-card"
+          >
             <div className="logistics-grid">
               <div>
                 <h3>Attendance &amp; Check-in Model</h3>
                 <h4>{data.attendanceModel || "Not specified"}</h4>
-                {data.checkInStart && data.checkInEnd && <p>Daily check-in between {data.checkInStart} &ndash; {data.checkInEnd}.</p>}
-                {data.minAttendance != null && <p>{data.minAttendance}% minimum attendance required.</p>}
+                {data.checkInStart && data.checkInEnd && (
+                  <p>
+                    Daily check-in between {data.checkInStart} &ndash;{" "}
+                    {data.checkInEnd}.
+                  </p>
+                )}
+                {data.minAttendance != null && (
+                  <p>{data.minAttendance}% minimum attendance required.</p>
+                )}
               </div>
               <div>
                 <h3>Working Schedule &amp; Hours</h3>
-                <h4>{data.workingDays || "Schedule not specified"}{data.workingSchedule.dailyHours != null && <> ({data.workingSchedule.dailyHours}h / day)</>}</h4>
-                {data.workingSchedule.startTime && data.workingSchedule.endTime && <p>{data.workingSchedule.startTime} &ndash; {data.workingSchedule.endTime} daily.</p>}
-                {data.hoursPerWeek != null && <p>{data.hoursPerWeek} hours per week.</p>}
-                {data.workingSchedule.notes && <p>{data.workingSchedule.notes}</p>}
+                <h4>
+                  {data.workingDays || "Schedule not specified"}
+                  {data.workingSchedule.dailyHours != null && (
+                    <> ({data.workingSchedule.dailyHours}h / day)</>
+                  )}
+                </h4>
+                {data.workingSchedule.startTime &&
+                  data.workingSchedule.endTime && (
+                    <p>
+                      {data.workingSchedule.startTime} &ndash;{" "}
+                      {data.workingSchedule.endTime} daily.
+                    </p>
+                  )}
+                {data.hoursPerWeek != null && (
+                  <p>{data.hoursPerWeek} hours per week.</p>
+                )}
+                {data.workingSchedule.notes && (
+                  <p>{data.workingSchedule.notes}</p>
+                )}
               </div>
               <div>
                 <h3>Designated Physical Facility</h3>
-                <h4>{data.venue.name || data.location || "Location not specified"}</h4>
+                <h4>
+                  {data.venue.name || data.location || "Location not specified"}
+                </h4>
                 {data.venue.address && <p>{data.venue.address}</p>}
                 {data.venue.equipment && <p>{data.venue.equipment}</p>}
-                {data.venue.remoteTools && <p>Remote tools: {data.venue.remoteTools}</p>}
+                {data.venue.remoteTools && (
+                  <p>Remote tools: {data.venue.remoteTools}</p>
+                )}
               </div>
               <div>
                 <h3>University Academic Partnerships</h3>
-                {data.academicPartners.length ? <>
-                  <h4>{data.academicPartners.length} Partner {data.academicPartners.length === 1 ? "Institution" : "Institutions"}</h4>
-                  <div className="logistics-partners">{data.academicPartners.map((partner) => <span key={partner.shortCode || partner.university}>{partner.university}</span>)}</div>
-                </> : <p>Academic partners have not been listed yet.</p>}
+                {data.academicPartners.length ? (
+                  <>
+                    <h4>
+                      {data.academicPartners.length} Partner{" "}
+                      {data.academicPartners.length === 1
+                        ? "Institution"
+                        : "Institutions"}
+                    </h4>
+                    <div className="logistics-partners">
+                      {data.academicPartners.map((partner) => (
+                        <span key={partner.shortCode || partner.university}>
+                          {partner.university}
+                        </span>
+                      ))}
+                    </div>
+                  </>
+                ) : (
+                  <p>Academic partners have not been listed yet.</p>
+                )}
               </div>
             </div>
-            {data.venue.address && <a className="facility-map" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(data.venue.address)} target="_blank" rel="noreferrer" aria-label={"View " + (data.venue.name || data.venue.address) + " on Google Maps (opens in a new tab)"}>
-              <span className="facility-map-footer">
-                <span className="facility-map-location"><MapPin size={20} aria-hidden="true" />{data.venue.name || data.venue.address}</span>
-                <span className="map-button">View on Google Maps <ArrowUpRight size={12} aria-hidden="true" /></span>
-              </span>
-            </a>}
+            {data.venue.address && (
+              <a
+                className="facility-map"
+                href={
+                  "https://www.google.com/maps/search/?api=1&query=" +
+                  encodeURIComponent(data.venue.address)
+                }
+                target="_blank"
+                rel="noreferrer"
+                aria-label={
+                  "View " +
+                  (data.venue.name || data.venue.address) +
+                  " on Google Maps (opens in a new tab)"
+                }
+              >
+                <span className="facility-map-footer">
+                  <span className="facility-map-location">
+                    <MapPin size={20} aria-hidden="true" />
+                    {data.venue.name || data.venue.address}
+                  </span>
+                  <span className="map-button">
+                    View on Google Maps{" "}
+                    <ArrowUpRight size={12} aria-hidden="true" />
+                  </span>
+                </span>
+              </a>
+            )}
           </Panel>
         </div>
         <aside className="student-details-sidebar">
-          <section className="student-sidebar-card student-overview-card" aria-labelledby="student-overview-title">
+          <section
+            className="student-sidebar-card student-overview-card"
+            aria-labelledby="student-overview-title"
+          >
             <header className="student-overview-heading">
               <h2 id="student-overview-title">Internship Overview</h2>
               <details className="student-overview-menu">
-                <summary aria-label="Internship overview options"><Ellipsis size={16} /></summary>
-                <div><Link to="/attendance">View attendance</Link><Link to="/student/tasks">View tasks</Link></div>
+                <summary aria-label="Internship overview options">
+                  <Ellipsis size={16} />
+                </summary>
+                <div>
+                  <Link to="/attendance">View attendance</Link>
+                  <Link to="/student/tasks">View tasks</Link>
+                </div>
               </details>
             </header>
             <div className="student-overview-rows">
-              <OverviewItem icon={CalendarDays} label="Training Period" className="student-training-period">
-                <span>{dateLabel(data.startDate)} to {dateLabel(data.endDate)}</span>
+              <OverviewItem
+                icon={CalendarDays}
+                label="Training Period"
+                className="student-training-period"
+              >
+                <span>
+                  {dateLabel(data.startDate)} to {dateLabel(data.endDate)}
+                </span>
                 <p className="student-overview-remaining">
-                  {data.weeksRemaining != null && <span>{data.weeksRemaining} {data.weeksRemaining === 1 ? "week" : "weeks"} remaining</span>}
+                  {data.weeksRemaining != null && (
+                    <span>
+                      {data.weeksRemaining}{" "}
+                      {data.weeksRemaining === 1 ? "week" : "weeks"} remaining
+                    </span>
+                  )}
                 </p>
               </OverviewItem>
-              <OverviewItem icon={Clock3} label="Training Hours" className="student-training-hours">
+              <OverviewItem
+                icon={Clock3}
+                label="Training Hours"
+                className="student-training-hours"
+              >
                 {data.totalHours !== null
                   ? `${data.totalHours} Hours Program`
                   : "Hours not specified"}
                 {data.hoursPerWeek != null && (
                   <p>
-                    {data.hoursPerWeek} hrs/week{data.workingDays ? " \u00b7 " + data.workingDays : ""}
+                    {data.hoursPerWeek} hrs/week
+                    {data.workingDays ? " \u00b7 " + data.workingDays : ""}
                   </p>
                 )}
               </OverviewItem>
-              <OverviewItem icon={MapPin} label="Physical / Hybrid Location" className="student-training-location">
+              <OverviewItem
+                icon={MapPin}
+                label="Physical / Hybrid Location"
+                className="student-training-location"
+              >
                 {data.venue.name || data.location || "Not specified"}
-                {(data.venue.address || data.trainingType) && <p>{data.venue.address || humanize(data.trainingType)}</p>}
+                {(data.venue.address || data.trainingType) && (
+                  <p>{data.venue.address || humanize(data.trainingType)}</p>
+                )}
               </OverviewItem>
               {data.academicPartners.length > 0 && (
-                <OverviewItem icon={AcademicPartnerIcon} label="Academic Partner Breakdown" className="student-training-partners">
-                  {data.academicPartners.length} {data.academicPartners.length === 1 ? "University" : "Universities"}
+                <OverviewItem
+                  icon={AcademicPartnerIcon}
+                  label="Academic Partner Breakdown"
+                  className="student-training-partners"
+                >
+                  {data.academicPartners.length}{" "}
+                  {data.academicPartners.length === 1
+                    ? "University"
+                    : "Universities"}
                   <p>
-                  {data.academicPartners
-                    .map((partner) => (partner.shortCode?.toUpperCase() || partner.university) + (partner.studentCount != null ? " (" + partner.studentCount + ")" : ""))
-                    .join(" · ")}
+                    {data.academicPartners
+                      .map(
+                        (partner) =>
+                          (partner.shortCode?.toUpperCase() ||
+                            partner.university) +
+                          (partner.studentCount != null
+                            ? " (" + partner.studentCount + ")"
+                            : ""),
+                      )
+                      .join(" · ")}
                   </p>
                 </OverviewItem>
               )}
@@ -584,8 +811,13 @@ function InternshipContent({ internship: data }) {
             title="University Supervisors"
             people={data.supervisors}
           />
-          <section className="student-sidebar-card student-evaluation-card" aria-labelledby="student-evaluation-title">
-            <h2 id="student-evaluation-title" className="student-widget-label">Last Task Evaluation</h2>
+          <section
+            className="student-sidebar-card student-evaluation-card"
+            aria-labelledby="student-evaluation-title"
+          >
+            <h2 id="student-evaluation-title" className="student-widget-label">
+              Last Task Evaluation
+            </h2>
             {latest ? (
               <>
                 <div className="student-evaluation-score">
@@ -594,9 +826,7 @@ function InternshipContent({ internship: data }) {
                   </strong>
                   <span className="student-evaluation-total">/ 100</span>
                 </div>
-                <p className="sr-only">
-                  {dateLabel(latest.createdAt)}
-                </p>
+                <p className="sr-only">{dateLabel(latest.createdAt)}</p>
                 {data.latestSkills.length > 0 && (
                   <div className="student-evaluation-skills">
                     <SkillBars skills={data.latestSkills} />
@@ -633,50 +863,62 @@ export default function MyInternship() {
   const { data, loading, error, retry } = useStudentInternship();
   return (
     <div className="relative isolate h-full min-w-0 overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute top-1/4 -left-20 h-80 w-80 rounded-full bg-blue-400/10 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-1/4 -right-20 h-96 w-96 rounded-full bg-orange-400/10 blur-3xl" />
-      <div aria-hidden="true" className="pointer-events-none absolute top-10 right-1/3 h-64 w-64 rounded-full bg-indigo-400/10 blur-3xl" />
-    <main className="student-internship relative h-full min-w-0 overflow-y-auto overscroll-y-contain text-[#434655]">
-      <div className="mx-auto w-full max-w-[1240px] px-5 py-5 sm:px-7 lg:px-8 lg:py-7">
-        <PageHeader />
-        {loading ? (
-          <InternshipSkeleton />
-        ) : error ? (
-          <section role="alert" className="rounded-2xl bg-white p-8">
-            <h1 className="mb-3 text-2xl font-semibold text-[#0B1C30]">
-              My Internship
-            </h1>
-            <p>{error}</p>
-            <button
-              type="button"
-              className={`${actionClass} mt-5`}
-              onClick={retry}
-            >
-              Try again
-            </button>
-          </section>
-        ) : data ? (
-          <InternshipContent key={data.id} internship={data} />
-        ) : (
-          <section className="rounded-2xl bg-white p-8 text-center">
-            <GraduationCap className="mx-auto mb-4 text-[#004AC6]" size={40} />
-            <h1 className="text-2xl font-semibold text-[#0B1C30]">
-              Your internship starts here
-            </h1>
-            <p className="my-4 text-sm">
-              You aren't enrolled in an internship yet. Explore opportunities to
-              get started.
-            </p>
-            <Link
-              className="internship-primary-action"
-              to="/student/opportunities"
-            >
-              Explore Opportunities <ArrowUpRight size={16} />
-            </Link>
-          </section>
-        )}
-      </div>
-    </main>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/4 -left-20 h-80 w-80 rounded-full bg-blue-400/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-1/4 -right-20 h-96 w-96 rounded-full bg-orange-400/10 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-10 right-1/3 h-64 w-64 rounded-full bg-indigo-400/10 blur-3xl"
+      />
+      <main className="student-internship relative h-full min-w-0 overflow-y-auto overscroll-y-contain text-[#434655]">
+        <div className="mx-auto w-full max-w-[1240px] px-5 py-5 sm:px-7 lg:px-8 lg:py-7">
+          <PageHeader />
+          {loading ? (
+            <InternshipSkeleton />
+          ) : error ? (
+            <section role="alert" className="rounded-2xl bg-white p-8">
+              <h1 className="mb-3 text-2xl font-semibold text-[#0B1C30]">
+                My Internship
+              </h1>
+              <p>{error}</p>
+              <button
+                type="button"
+                className={`${actionClass} mt-5`}
+                onClick={retry}
+              >
+                Try again
+              </button>
+            </section>
+          ) : data ? (
+            <InternshipContent key={data.id} internship={data} />
+          ) : (
+            <section className="rounded-2xl bg-white p-8 text-center">
+              <GraduationCap
+                className="mx-auto mb-4 text-[#004AC6]"
+                size={40}
+              />
+              <h1 className="text-2xl font-semibold text-[#0B1C30]">
+                Your internship starts here
+              </h1>
+              <p className="my-4 text-sm">
+                You aren't enrolled in an internship yet. Explore opportunities
+                to get started.
+              </p>
+              <Link
+                className="internship-primary-action"
+                to="/student/opportunities"
+              >
+                Explore Opportunities <ArrowUpRight size={16} />
+              </Link>
+            </section>
+          )}
+        </div>
+      </main>
     </div>
   );
 }

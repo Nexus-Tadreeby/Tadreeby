@@ -4,6 +4,7 @@ import { ArrowLeft, ShieldAlert } from "lucide-react";
 import { Header } from "../layout/Header";
 import { Button } from "../components/common/Button";
 import notFoundImage from "../assets/notfound.webp";
+import LazyImage from "../components/LazyImage";
 
 export const NotFoundPage = () => {
   const navigate = useNavigate();
@@ -112,13 +113,16 @@ export const NotFoundPage = () => {
 
             {/* Right Side - Illustration */}
             <div className="flex-1 flex items-center justify-center">
-              <div className="relative w-full max-w-xl aspect-square flex items-center justify-center">
-                <img
-                  src={notFoundImage}
-                  alt="404 Illustration"
-                  className="w-full h-full object-contain max-h-[600px] drop-shadow-xl"
-                />
-              </div>
+              <LazyImage
+                src={notFoundImage}
+                alt=""
+                w={600}
+                h={477}
+                priority
+                placeholder="skeleton"
+                fit="contain"
+                className="mx-auto drop-shadow-xl"
+              />
             </div>
           </div>
         </div>

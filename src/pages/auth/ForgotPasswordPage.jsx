@@ -10,6 +10,7 @@ import { MailIcon } from "../../components/common/Icons";
 import { authAPI } from "../../services/api";
 import logo from "../../assets/logo.svg";
 import forgotPasswordImage from "../../assets/forgotPassword.webp";
+import LazyImage from "../../components/LazyImage";
 
 export function ForgotPasswordPage() {
   const [email, setEmail] = useState("");
@@ -81,11 +82,21 @@ export function ForgotPasswordPage() {
           </div>
           {/* Forgot Password Icon - Fixed size */}
           <div className="flex justify-center mb-6 animate-float-slow">
-            <img
+            <LazyImage
+              src={forgotPasswordImage}
+              alt=""
+              w={200}
+              h={133}
+              priority
+              placeholder="skeleton"
+              fit="contain"
+              className="object-contain drop-shadow-md"
+            />
+            {/* <img
               src={forgotPasswordImage}
               alt="Forgot Password"
               className="w-[200px] h-[133px] object-contain drop-shadow-md"
-            />
+            /> */}
           </div>
 
           {success ? (

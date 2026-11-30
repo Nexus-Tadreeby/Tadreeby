@@ -5,6 +5,7 @@ import { Footer } from "../../layout/Footer";
 import { Button } from "../../components/common/Button";
 import logo from "../../assets/logo.svg";
 import passwordUpdatedImage from "../../assets/passwordUpdated.webp";
+import LazyImage from "../../components/LazyImage";
 
 export function SuccessPasswordReset() {
   const [countdown, setCountdown] = useState(5);
@@ -45,11 +46,21 @@ export function SuccessPasswordReset() {
 
           {/* Password Updated Icon */}
           <div className="flex justify-center mb-4 animate-scale-up">
-            <img
+            <LazyImage
+              src={passwordUpdatedImage}
+              alt=""
+              w={180}
+              h={120}
+              priority
+              placeholder="skeleton"
+              fit="contain"
+              className="object-contain drop-shadow-md"
+            />
+            {/* <img
               src={passwordUpdatedImage}
               alt="Password Updated"
               className="w-[180px] h-[120px] object-contain drop-shadow-md"
-            />
+            /> */}
           </div>
 
           <h1 className="font-['Inter'] font-extrabold text-[28px] leading-[34px] text-center text-[#111827] mb-2">

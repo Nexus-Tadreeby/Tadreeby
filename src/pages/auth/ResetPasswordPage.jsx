@@ -9,7 +9,7 @@ import { Label } from "../../components/common/Label";
 import { LockIcon, EyeIcon, CheckIcon } from "../../components/common/Icons";
 import { authAPI } from "../../services/api";
 import logo from "../../assets/logo.svg";
-import resetPasswordImage from "../../assets/resetPassword.png";
+import resetPasswordImage from "../../assets/resetPassword.webp";
 
 export function ResetPasswordPage() {
   const [newPassword, setNewPassword] = useState("");

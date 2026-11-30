@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ShieldAlert } from "lucide-react";
 import { Header } from "../layout/Header";
 import { Button } from "../components/common/Button";
-import notFoundImage from "../assets/notfound.png";
+import notFoundImage from "../assets/notfound.webp";
 
 export const NotFoundPage = () => {
   const navigate = useNavigate();

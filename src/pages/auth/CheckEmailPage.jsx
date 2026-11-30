@@ -6,7 +6,7 @@ import { Button } from "../../components/common/Button";
 import { ArrowLeft } from "../../components/common/Icons";
 import { authAPI } from "../../services/api";
 import logo from "../../assets/logo.svg";
-import checkEmailImage from "../../assets/checkEmail.png";
+import checkEmailImage from "../../assets/checkEmail.webp";
 import { Link } from "react-router-dom";
 
 export function CheckEmailPage() {

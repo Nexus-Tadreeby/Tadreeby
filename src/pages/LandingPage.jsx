@@ -8,6 +8,35 @@ import {
   UniversityIcon,
   CompanyIcon,
   MatchingIcon,
+  WhatsAppIcon,
+  TrackingIcon,
+  VerificationIcon,
+  AnalyticsIcon,
+  NotificationsIcon,
+  CertificationIcon,
+  SecurityIcon,
+  AiRecommendationsIcon,
+  ChatIcon,
+  InternshipBadgeIcon,
+  TaskBadgeIcon,
+  NotificationBadgeIcon,
+  MessageBadgeIcon,
+  ChevronDownIcon,
+  ClockIcon,
+  ShieldCheckIcon,
+  ShieldCheckBlueIcon,
+  ChartBarIcon,
+  BellIcon,
+  BellBlueIcon,
+  LockIcon,
+  LightbulbIcon,
+  BuildingIcon,
+  ClipboardIcon,
+  EnvelopeIcon,
+  LinkedInIcon,
+  WhatsAppSmallIcon,
+  TadreebyLogoIcon,
+  ChatBlueIcon,
 } from "../components/landing/LandingIcons";
 import { Footer } from "../layout/Footer";
 
@@ -116,34 +145,24 @@ const FAQItem = ({ question, answer, isOpen, onToggle }) => (
     }`}
   >
     <h3>
-    <button
-      className="flex justify-between items-center w-full px-6 py-5 text-left cursor-pointer group"
-      onClick={onToggle}
-    >
-      <span
-        className={`text-[16px] font-semibold transition-colors duration-200 ${isOpen ? "text-[#2563EB]" : "text-[#111827] group-hover:text-[#2563EB]"}`}
+      <button
+        className="flex justify-between items-center w-full px-6 py-5 text-left cursor-pointer group"
+        onClick={onToggle}
       >
-        {question}
-      </span>
-      <span
-        className="ml-4 flex-shrink-0 transition-transform duration-300"
-        style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
-      >
-        <svg
-          className={`w-5 h-5 transition-colors duration-200 ${isOpen ? "text-[#2563EB]" : "text-[#9CA3AF] group-hover:text-[#2563EB]"}`}
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
+        <span
+          className={`text-[16px] font-semibold transition-colors duration-200 ${isOpen ? "text-[#2563EB]" : "text-[#111827] group-hover:text-[#2563EB]"}`}
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="M19 9l-7 7-7-7"
+          {question}
+        </span>
+        <span
+          className="ml-4 flex-shrink-0 transition-transform duration-300"
+          style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
+        >
+          <ChevronDownIcon
+            className={`w-5 h-5 transition-colors duration-200 ${isOpen ? "text-[#2563EB]" : "text-[#9CA3AF] group-hover:text-[#2563EB]"}`}
           />
-        </svg>
-      </span>
-    </button>
+        </span>
+      </button>
     </h3>
     <div
       style={{
@@ -202,17 +221,7 @@ const WhatsAppButton = () => {
         onClick={toggleOpen}
         className="relative w-16 h-16 rounded-full bg-[#12C754] shadow-lg hover:shadow-xl transition-all duration-300 focus:outline-none flex items-center justify-center hover:scale-105 animate-float-slow cursor-pointer"
       >
-        <svg
-          className="w-9 h-9 text-white"
-          viewBox="0 0 36 36"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M18 3C9.7157 3 3 9.7157 3 18C3 21.516 4.011 24.7973 5.754 27.5505L3.1995 36L11.88 33.486C14.5463 35.0565 17.6655 36 21 36C29.2843 36 36 29.2843 36 21C36 12.7157 29.2843 3 18 3ZM12.39 12.498C12.7973 12.498 13.2067 12.4928 13.5645 12.51C13.986 12.5303 14.4555 12.7267 14.8417 13.6995C15.2985 14.8418 16.2773 17.3085 16.4002 17.5545C16.5233 17.8005 16.608 18.0878 16.4415 18.4132C16.2743 18.738 16.1925 18.9405 15.9465 19.2277C15.7005 19.515 15.4305 19.869 15.2078 20.0887C14.9625 20.3317 14.7067 20.5958 14.988 21.0877C15.2692 21.5798 16.269 23.2237 17.763 24.5655C19.6785 26.2792 21.2985 26.8125 21.7935 27.0585C22.2885 27.3045 22.5735 27.264 22.8547 26.9355C23.136 26.6077 24.09 25.494 24.4103 25.002C24.7298 24.51 25.0515 24.5917 25.491 24.756C25.9305 24.9195 28.38 26.124 28.875 26.37C29.37 26.616 29.6955 26.739 29.8185 26.9355C29.9415 27.135 29.9415 28.131 29.5312 29.2942C29.121 30.4567 27.126 31.5998 26.1623 31.6815C25.1985 31.764 24.2903 32.109 19.9627 30.4275C14.7773 28.4385 11.4817 23.1502 11.2358 22.8225C10.9897 22.494 9.22875 20.1975 9.22875 17.8215C9.22875 15.4455 10.4648 14.2762 10.9163 13.7812C11.367 13.2863 11.9003 13.1602 12.2265 13.1602L12.39 12.498Z"
-            fill="white"
-          />
-        </svg>
+        <WhatsAppIcon className="w-9 h-9 text-white" />
         <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#EF3939] border-2 border-white rounded-full animate-ping"></span>
         <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#EF3939] border-2 border-white rounded-full"></span>
       </button>
@@ -298,19 +307,7 @@ const LandingPage = () => {
     {
       icon: (
         <div className="w-12 h-12 bg-[#EBF8F3] rounded-2xl flex items-center justify-center">
-          <svg
-            className="w-6 h-6 text-[#1D936C]"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
+          <ClockIcon className="w-6 h-6 text-[#1D936C]" />
         </div>
       ),
       title: "Real-Time Application Tracking",
@@ -320,19 +317,7 @@ const LandingPage = () => {
     {
       icon: (
         <div className="w-12 h-12 bg-[#F1ECF4] rounded-2xl flex items-center justify-center">
-          <svg
-            className="w-6 h-6 text-[#A019D6]"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-            />
-          </svg>
+          <ShieldCheckIcon className="w-6 h-6 text-[#A019D6]" />
         </div>
       ),
       title: "Digital Verification",
@@ -342,19 +327,7 @@ const LandingPage = () => {
     {
       icon: (
         <div className="w-12 h-12 bg-[#FFF3E9] rounded-2xl flex items-center justify-center">
-          <svg
-            className="w-6 h-6 text-[#F89516]"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 00-2 2h2a2 2 0 00-2-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"
-            />
-          </svg>
+          <ChartBarIcon className="w-6 h-6 text-[#F89516]" />
         </div>
       ),
       title: "Progress Analytics",
@@ -364,19 +337,7 @@ const LandingPage = () => {
     {
       icon: (
         <div className="w-12 h-12 bg-[#FFEFEC] rounded-2xl flex items-center justify-center">
-          <svg
-            className="w-6 h-6 text-[#EF3939]"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-            />
-          </svg>
+          <BellIcon className="w-6 h-6 text-[#EF3939]" />
         </div>
       ),
       title: "Automated Notifications",
@@ -386,19 +347,7 @@ const LandingPage = () => {
     {
       icon: (
         <div className="w-12 h-12 bg-[#EBF8F5] rounded-2xl flex items-center justify-center">
-          <svg
-            className="w-6 h-6 text-[#0077E6]"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"
-            />
-          </svg>
+          <ShieldCheckBlueIcon className="w-6 h-6 text-[#0077E6]" />
         </div>
       ),
       title: "Certification & Reporting",
@@ -408,19 +357,7 @@ const LandingPage = () => {
     {
       icon: (
         <div className="w-12 h-12 bg-[#EAF4FF] rounded-2xl flex items-center justify-center">
-          <svg
-            className="w-6 h-6 text-[#1430CF]"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
-            />
-          </svg>
+          <LockIcon className="w-6 h-6 text-[#1430CF]" />
         </div>
       ),
       title: "Data Security & Privacy",
@@ -430,19 +367,7 @@ const LandingPage = () => {
     {
       icon: (
         <div className="w-12 h-12 bg-[#F4EDFF] rounded-2xl flex items-center justify-center">
-          <svg
-            className="w-6 h-6 text-[#A019D6]"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-            />
-          </svg>
+          <LightbulbIcon className="w-6 h-6 text-[#A019D6]" />
         </div>
       ),
       title: "AI-Powered Recommendations",
@@ -452,19 +377,7 @@ const LandingPage = () => {
     {
       icon: (
         <div className="w-12 h-12 bg-[#FFFECE] rounded-2xl flex items-center justify-center">
-          <svg
-            className="w-6 h-6 text-[#F3D300]"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-            />
-          </svg>
+          <ChatIcon className="w-6 h-6 text-[#F3D300]" />
         </div>
       ),
       title: "Built-In Chat, Ratings & Activity Feed",
@@ -544,479 +457,436 @@ const LandingPage = () => {
       </Header>
 
       <main>
-      {/* Hero Section */}
-      <section className="flex flex-col items-center justify-center pt-[120px] pb-[100px] px-4 bg-gradient-to-b from-[#F2F7FF] to-[#FFF8F4] overflow-hidden sm:pt-[130px]">
-        <div className="flex flex-col items-center text-center max-w-4xl mx-auto animate-fade-in-up">
-          <div className="flex items-center gap-2 bg-[#EFF6FF] rounded-full px-4 py-2 mb-7 border border-blue-100 shadow-sm animate-pulse-subtle">
-            <span className="w-2 h-2 bg-[#10B981] rounded-full animate-ping"></span>
-            <span className="text-[13.5px] font-semibold text-[#2563EB]">
-              Trusted by 9 Universities Across Palestine
-            </span>
-          </div>
-          <h1 className="text-[44px] sm:text-[56px] font-extrabold leading-[1.12] tracking-[-1px] text-[#111827]">
-            Where Students, Universities
-            <br /> & Companies are{" "}
-            <span className="text-[#F97316] relative inline-block">
-              Connected
-              <span className="absolute bottom-1 left-0 w-full h-2 bg-orange-200/50 -z-10 rounded-full"></span>
-            </span>
-          </h1>
-          <p className="mt-7 text-[16px] sm:text-[18px] leading-[1.6] text-[#4B5563] max-w-[680px]">
-            Tadreeby is the smart platform that manages field training and
-            internships end-to-end — from application to certification — for
-            students, universities, and companies alike.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <Link to="/register">
-              <button className="px-7 py-3.5 bg-[#F97316] text-white text-[15px] font-semibold rounded-full hover:bg-orange-600 transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer">
-                Student Registration
-              </button>
-            </Link>
-            <Link to="/register">
-              <button className="px-7 py-3.5 bg-[#DCE8FD] border border-[#4D49FC]/30 text-[#374151] text-[15px] font-semibold rounded-full hover:bg-blue-100 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
-                For Universities and Companies
-              </button>
-            </Link>
-          </div>
-          <p className="mt-4 text-[13.5px] text-[#9CA3AF]">
-            No credit card required • Free for students • Setup in minutes
-          </p>
-        </div>
-        <div className="relative mt-16 w-full max-w-[1000px] animate-scale-up">
-          <div className="flex flex-wrap items-stretch justify-center gap-6 p-8 bg-white/90 backdrop-blur-md shadow-xl rounded-3xl border border-gray-100">
-            <StatCard
-              number="2,847"
-              label="Active Internships"
-              dotColor="#2563EB"
-              rotation="2.5deg"
-            />
-            <StatCard
-              number="412"
-              label="Partner Companies"
-              dotColor="#F97316"
-              rotation="0deg"
-            />
-            <StatCard
-              number="94%"
-              label="Completion Rate"
-              dotColor="#10B981"
-              rotation="-2.5deg"
-            />
-          </div>
-          <div className="absolute -top-4 left-6 flex items-center gap-2 bg-white/95 backdrop-blur-md border border-[#DCE8FD] shadow-lg rounded-full px-4 py-2 transform rotate-3 animate-float hover-lift">
-            <div className="w-7 h-7 bg-[#EFF6FF] rounded-full flex items-center justify-center">
-              <svg
-                className="w-4 h-4 text-blue-600"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                />
-              </svg>
+        {/* Hero Section */}
+        <section className="flex flex-col items-center justify-center pt-[120px] pb-[100px] px-4 bg-gradient-to-b from-[#F2F7FF] to-[#FFF8F4] overflow-hidden sm:pt-[130px]">
+          <div className="flex flex-col items-center text-center max-w-4xl mx-auto animate-fade-in-up">
+            <div className="flex items-center gap-2 bg-[#EFF6FF] rounded-full px-4 py-2 mb-7 border border-blue-100 shadow-sm animate-pulse-subtle">
+              <span className="w-2 h-2 bg-[#10B981] rounded-full animate-ping"></span>
+              <span className="text-[13.5px] font-semibold text-[#2563EB]">
+                Trusted by 9 Universities Across Palestine
+              </span>
             </div>
-            <span className="text-[13px] font-semibold text-[#1E293B]">
-              New Internship
-            </span>
-          </div>
-          <div className="absolute top-2 left-[320px] hidden md:flex items-center gap-2 bg-white/95 backdrop-blur-md border border-[#DCE8FD] shadow-lg rounded-full px-4 py-2 transform -rotate-2 animate-float-reverse hover-lift">
-            <div className="w-7 h-7 bg-[#EFF6FF] rounded-full flex items-center justify-center">
-              <svg
-                className="w-4 h-4 text-blue-600"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
-                />
-              </svg>
-            </div>
-            <span className="text-[13px] font-semibold text-[#1E293B]">
-              New Task
-            </span>
-          </div>
-          <div className="absolute -bottom-4 right-16 flex items-center gap-2 bg-white/95 backdrop-blur-md border border-[#DCE8FD] shadow-lg rounded-full px-4 py-2 transform rotate-2 animate-float-slow hover-lift">
-            <div className="w-7 h-7 bg-[#EFF6FF] rounded-full flex items-center justify-center">
-              <svg
-                className="w-4 h-4 text-blue-600"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-                />
-              </svg>
-            </div>
-            <span className="text-[13px] font-semibold text-[#1E293B]">
-              New Notification
-            </span>
-          </div>
-          <div className="absolute -top-3 right-6 flex items-center gap-2 bg-white/95 backdrop-blur-md border border-[#DCE8FD] shadow-lg rounded-full px-4 py-2 transform -rotate-3 animate-float hover-lift">
-            <div className="w-7 h-7 bg-[#EFF6FF] rounded-full flex items-center justify-center">
-              <svg
-                className="w-4 h-4 text-blue-600"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-                />
-              </svg>
-            </div>
-            <span className="text-[13px] font-semibold text-[#1E293B]">
-              New Message
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* Platform Overview – removed duplicate IDs */}
-      <section className="py-[100px] px-4 bg-white">
-        <div className="max-w-[1200px] mx-auto text-center">
-          <AnimateOnScroll className="mb-16">
-            <p className="text-[13px] font-bold tracking-[1px] text-[#2563EB] uppercase">
-              Platform Overview
+            <h1 className="text-[44px] sm:text-[56px] font-extrabold leading-[1.12] tracking-[-1px] text-[#111827]">
+              Where Students, Universities
+              <br /> & Companies are{" "}
+              <span className="text-[#F97316] relative inline-block">
+                Connected
+                <span className="absolute bottom-1 left-0 w-full h-2 bg-orange-200/50 -z-10 rounded-full"></span>
+              </span>
+            </h1>
+            <p className="mt-7 text-[16px] sm:text-[18px] leading-[1.6] text-[#4B5563] max-w-[680px]">
+              Tadreeby is the smart platform that manages field training and
+              internships end-to-end — from application to certification — for
+              students, universities, and companies alike.
             </p>
-            <h2 className="mt-4 text-[40px] font-bold text-[#111827]">
-              One Platform, Every Stakeholder
-            </h2>
-            <p className="mt-4 text-[17px] leading-[1.6] text-[#4B5563] max-w-[636px] mx-auto">
-              Tadreeby brings students, universities, and companies into one
-              connected workflow — eliminating spreadsheets, email chains, and
-              manual paperwork.
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
+              <Link to="/register">
+                <button className="px-7 py-3.5 bg-[#F97316] text-white text-[15px] font-semibold rounded-full hover:bg-orange-600 transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 cursor-pointer">
+                  Student Registration
+                </button>
+              </Link>
+              <Link to="/register">
+                <button className="px-7 py-3.5 bg-[#DCE8FD] border border-[#4D49FC]/30 text-[#374151] text-[15px] font-semibold rounded-full hover:bg-blue-100 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+                  For Universities and Companies
+                </button>
+              </Link>
+            </div>
+            <p className="mt-4 text-[13.5px] text-[#9CA3AF]">
+              No credit card required • Free for students • Setup in minutes
             </p>
-          </AnimateOnScroll>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <AnimateOnScroll delay={0} from="bottom">
-              <OverviewCard
-                icon={<StudentIcon className="w-14 h-14" />}
-                title="For Students"
-                description="Discover internships, track applications, and build verified training records — all from one dashboard."
+          </div>
+          <div className="relative mt-16 w-full max-w-[1000px] animate-scale-up">
+            <div className="flex flex-wrap items-stretch justify-center gap-6 p-8 bg-white/90 backdrop-blur-md shadow-xl rounded-3xl border border-gray-100">
+              <StatCard
+                number="2,847"
+                label="Active Internships"
+                dotColor="#2563EB"
+                rotation="2.5deg"
               />
-            </AnimateOnScroll>
-            <AnimateOnScroll delay={120} from="bottom">
-              <OverviewCard
-                icon={<UniversityIcon className="w-14 h-14" />}
-                title="For Universities"
-                description="Monitor student placements, validate training hours, and ensure curriculum compliance in real time."
+              <StatCard
+                number="412"
+                label="Partner Companies"
+                dotColor="#F97316"
+                rotation="0deg"
               />
-            </AnimateOnScroll>
-            <AnimateOnScroll delay={240} from="bottom">
-              <OverviewCard
-                icon={<CompanyIcon className="w-14 h-14" />}
-                title="For Companies"
-                description="Post openings, review qualified candidates, and manage interns through a streamlined hiring funnel."
+              <StatCard
+                number="94%"
+                label="Completion Rate"
+                dotColor="#10B981"
+                rotation="-2.5deg"
               />
-            </AnimateOnScroll>
-          </div>
-        </div>
-      </section>
-
-      {/* Key Features */}
-      <section id="features" className="py-[100px] px-4 bg-[#F9FAFB]">
-        <div className="max-w-[1200px] mx-auto">
-          <AnimateOnScroll className="text-center mb-16">
-            <p className="text-[13px] font-bold tracking-[1px] text-[#2563EB] uppercase">
-              Key Features
-            </p>
-            <h2 className="mt-4 text-[40px] font-bold text-[#111827]">
-              Everything You Need, Built In
-            </h2>
-            <p className="mt-4 text-[17px] leading-[1.6] text-[#4B5563] max-w-[620px] mx-auto">
-              Powerful tools designed to make field training management
-              effortless for everyone involved.
-            </p>
-          </AnimateOnScroll>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {features.map((feature, idx) => (
-              <AnimateOnScroll key={idx} delay={idx * 80}>
-                <FeatureCard {...feature} />
-              </AnimateOnScroll>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How Tadreeby Works */}
-      <section id="how-it-works" className="py-16 px-4 bg-white">
-        <div className="max-w-[1180px] mx-auto text-center">
-          <AnimateOnScroll>
-            <h2 className="text-[40px] font-bold text-[#111827]">
-              How Tadreeby Works
-            </h2>
-          </AnimateOnScroll>
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-4 gap-8">
-            {steps.map((step, idx) => (
-              <AnimateOnScroll
-                key={step.number}
-                delay={idx * 120}
-                from="bottom"
-              >
-                <StepCard {...step} />
-              </AnimateOnScroll>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section id="faq" className="py-[100px] px-4 bg-[#F9FAFB]">
-        <div className="max-w-[800px] mx-auto">
-          <AnimateOnScroll className="text-center mb-12">
-            <p className="text-[13px] font-bold tracking-[1px] text-[#2563EB] uppercase">
-              FAQ
-            </p>
-            <h2 className="mt-4 text-[40px] font-bold text-[#111827]">
-              Frequently Asked Questions
-            </h2>
-          </AnimateOnScroll>
-          <div className="space-y-3">
-            {faqs.map((faq, index) => (
-              <AnimateOnScroll key={index} delay={index * 60}>
-                <FAQItem
-                  question={faq.question}
-                  answer={faq.answer}
-                  isOpen={openFAQ === index}
-                  onToggle={() => toggleFAQ(index)}
-                />
-              </AnimateOnScroll>
-            ))}
-          </div>
-        </div>
-      </section>
-      {/* ============================================ */}
-      {/* NEW SECTION: For Universities & Companies     */}
-      {/* ============================================ */}
-      <section
-        className="py-[80px] px-4 bg-[#F0F5FF] relative"
-        id="for-universities-companies"
-      >
-        {/* Invisible anchors for header links */}
-        <span
-          id="universities"
-          className="absolute -top-24"
-          style={{ scrollMarginTop: "80px" }}
-        ></span>
-        <span
-          id="companies"
-          className="absolute -top-24"
-          style={{ scrollMarginTop: "80px" }}
-        ></span>
-
-        <div className="max-w-[1200px] mx-auto">
-          <AnimateOnScroll className="text-center mb-12">
-            <p className="text-[13px] font-bold tracking-[1px] text-[#2563EB] uppercase">
-              For Universities & Companies
-            </p>
-            <h2 className="mt-4 text-[40px] font-bold text-[#111827]">
-              Empowering Both Sides of the Internship
-            </h2>
-            <p className="mt-4 text-[17px] leading-[1.6] text-[#4B5563] max-w-[620px] mx-auto">
-              Whether you’re an academic institution or a business, Tadreeby
-              gives you the tools to manage internships seamlessly.
-            </p>
-          </AnimateOnScroll>
-
-          {/* Two-column layout: left (cards) / right (form) */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
-            {/* Left column: University + Company cards stacked */}
-            <div className="flex flex-col gap-6">
-              {/* University Card */}
-              <AnimateOnScroll delay={0} from="left">
-                <div className="bg-white border border-blue-200 rounded-3xl p-8 shadow-md hover:shadow-xl transition-shadow duration-300 h-full">
-                  <UniversityIcon className="w-12 h-12 text-[#1677FF] mb-4" />
-                  <h3 className="text-2xl font-bold text-[#111827] mb-3">
-                    For Universities
-                  </h3>
-                  <ul className="space-y-3 text-[15px] text-[#4B5563]">
-                    <li className="flex items-start gap-3">
-                      <span className="text-blue-600 text-lg">✓</span>
-                      <span>
-                        Streamline internship coordination across departments
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-blue-600 text-lg">✓</span>
-                      <span>
-                        Real‑time tracking of student progress and hours
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-blue-600 text-lg">✓</span>
-                      <span>
-                        Automated compliance reporting for accreditation
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-blue-600 text-lg">✓</span>
-                      <span>
-                        Customizable training plans aligned with your curriculum
-                      </span>
-                    </li>
-                  </ul>
-                  {/* No link – just information */}
-                </div>
-              </AnimateOnScroll>
-
-              {/* Company Card */}
-              <AnimateOnScroll delay={100} from="left">
-                <div className="bg-white border border-orange-200 rounded-3xl p-8 shadow-md hover:shadow-xl transition-shadow duration-300 h-full">
-                  <CompanyIcon className="w-12 h-12 text-[#F97316] mb-4" />
-                  <h3 className="text-2xl font-bold text-[#111827] mb-3">
-                    For Companies
-                  </h3>
-                  <ul className="space-y-3 text-[15px] text-[#4B5563]">
-                    <li className="flex items-start gap-3">
-                      <span className="text-orange-500 text-lg">✓</span>
-                      <span>Post unlimited internship openings with ease</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-orange-500 text-lg">✓</span>
-                      <span>
-                        Access a curated pool of qualified student talent
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-orange-500 text-lg">✓</span>
-                      <span>
-                        Manage applications, interviews, and onboarding
-                      </span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                      <span className="text-orange-500 text-lg">✓</span>
-                      <span>Track intern performance and provide feedback</span>
-                    </li>
-                  </ul>
-                  {/* No link – just information */}
-                </div>
-              </AnimateOnScroll>
             </div>
-
-            {/* Right column: Contact Form */}
-            <AnimateOnScroll delay={200} from="right">
-              <div
-                id="contact-form"
-                className="bg-white border border-gray-200 rounded-3xl p-8 shadow-md hover:shadow-xl transition-shadow duration-300 h-full flex flex-col"
-                style={{ scrollMarginTop: "80px" }}
-              >
-                <h3 className="text-xl font-bold text-[#111827] mb-2">
-                  Get in Touch
-                </h3>
-                <p className="text-[14px] text-[#6B7280] mb-6">
-                  Interested? Send us a message and we’ll get back to you within
-                  24 hours.
-                </p>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const form = e.target;
-                    const name = form.name.value;
-                    const email = form.email.value;
-                    const subject =
-                      form.subject.value || "Inquiry about Tadreeby";
-                    const message = form.message.value;
-                    const mailtoLink = `mailto:info@tadreeby.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
-                    window.location.href = mailtoLink;
-                  }}
-                  className="space-y-4 flex-1"
-                >
-                  <div>
-                    <label className="block text-sm font-medium text-[#374151] mb-1">
-                      Your Name
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-sm"
-                      placeholder="e.g. Ahmad Salameh"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-[#374151] mb-1">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      required
-                      className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-sm"
-                      placeholder="you@example.com"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-[#374151] mb-1">
-                      Subject
-                    </label>
-                    <input
-                      type="text"
-                      name="subject"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-sm"
-                      placeholder="Optional"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-[#374151] mb-1">
-                      Message
-                    </label>
-                    <textarea
-                      name="message"
-                      rows="4"
-                      required
-                      className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-sm resize-none"
-                      placeholder="Tell us how we can help..."
-                    ></textarea>
-                  </div>
-                  <button
-                    type="submit"
-                    className="w-full py-3 bg-[#1677FF] hover:bg-[#0a5fc9] text-white font-semibold rounded-xl transition-colors duration-200 shadow-sm"
-                  >
-                    Send Message
-                  </button>
-                </form>
-                <p className="mt-3 text-xs text-[#9CA3AF] text-center">
-                  We’ll reply via email. All data is kept confidential.
-                </p>
+            <div className="absolute -top-4 left-6 flex items-center gap-2 bg-white/95 backdrop-blur-md border border-[#DCE8FD] shadow-lg rounded-full px-4 py-2 transform rotate-3 animate-float hover-lift">
+              <div className="w-7 h-7 bg-[#EFF6FF] rounded-full flex items-center justify-center">
+                <BuildingIcon className="w-4 h-4 text-blue-600" />
               </div>
+              <span className="text-[13px] font-semibold text-[#1E293B]">
+                New Internship
+              </span>
+            </div>
+            <div className="absolute top-2 left-[320px] hidden md:flex items-center gap-2 bg-white/95 backdrop-blur-md border border-[#DCE8FD] shadow-lg rounded-full px-4 py-2 transform -rotate-2 animate-float-reverse hover-lift">
+              <div className="w-7 h-7 bg-[#EFF6FF] rounded-full flex items-center justify-center">
+                <ClipboardIcon className="w-4 h-4 text-blue-600" />
+              </div>
+              <span className="text-[13px] font-semibold text-[#1E293B]">
+                New Task
+              </span>
+            </div>
+            <div className="absolute -bottom-4 right-16 flex items-center gap-2 bg-white/95 backdrop-blur-md border border-[#DCE8FD] shadow-lg rounded-full px-4 py-2 transform rotate-2 animate-float-slow hover-lift">
+              <div className="w-7 h-7 bg-[#EFF6FF] rounded-full flex items-center justify-center">
+                <BellBlueIcon className="w-4 h-4 text-blue-600" />
+              </div>
+              <span className="text-[13px] font-semibold text-[#1E293B]">
+                New Notification
+              </span>
+            </div>
+            <div className="absolute -top-3 right-6 flex items-center gap-2 bg-white/95 backdrop-blur-md border border-[#DCE8FD] shadow-lg rounded-full px-4 py-2 transform -rotate-3 animate-float hover-lift">
+              <div className="w-7 h-7 bg-[#EFF6FF] rounded-full flex items-center justify-center">
+                <ChatBlueIcon className="w-4 h-4 fill-blue-600" />
+              </div>
+              <span className="text-[13px] font-semibold text-[#1E293B]">
+                New Message
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* Platform Overview – removed duplicate IDs */}
+        <section className="py-[100px] px-4 bg-white">
+          <div className="max-w-[1200px] mx-auto text-center">
+            <AnimateOnScroll className="mb-16">
+              <p className="text-[13px] font-bold tracking-[1px] text-[#2563EB] uppercase">
+                Platform Overview
+              </p>
+              <h2 className="mt-4 text-[40px] font-bold text-[#111827]">
+                One Platform, Every Stakeholder
+              </h2>
+              <p className="mt-4 text-[17px] leading-[1.6] text-[#4B5563] max-w-[636px] mx-auto">
+                Tadreeby brings students, universities, and companies into one
+                connected workflow — eliminating spreadsheets, email chains, and
+                manual paperwork.
+              </p>
             </AnimateOnScroll>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <AnimateOnScroll delay={0} from="bottom">
+                <OverviewCard
+                  icon={<StudentIcon className="w-14 h-14" />}
+                  title="For Students"
+                  description="Discover internships, track applications, and build verified training records — all from one dashboard."
+                />
+              </AnimateOnScroll>
+              <AnimateOnScroll delay={120} from="bottom">
+                <OverviewCard
+                  icon={<UniversityIcon className="w-14 h-14" />}
+                  title="For Universities"
+                  description="Monitor student placements, validate training hours, and ensure curriculum compliance in real time."
+                />
+              </AnimateOnScroll>
+              <AnimateOnScroll delay={240} from="bottom">
+                <OverviewCard
+                  icon={<CompanyIcon className="w-14 h-14" />}
+                  title="For Companies"
+                  description="Post openings, review qualified candidates, and manage interns through a streamlined hiring funnel."
+                />
+              </AnimateOnScroll>
+            </div>
           </div>
-        </div>
-      </section>
-      {/* CTA Section */}
-      <section className="py-[100px] px-4 bg-[#EEF3FE]">
-        <div className="max-w-[700px] mx-auto text-center">
-          <h2 className="text-[38px] font-bold text-[#111827]">
-            Ready to Start Your Journey?
-          </h2>
-          <p className="mt-4 text-[17px] leading-[1.6] text-[#6B7280]">
-            Join thousands of students, universities, and companies already
-            using Tadreeby to manage field training, the smart way.
-          </p>
-          <div className="mt-8">
-            <Link to="/register">
-              <button className="px-7 py-3.5 bg-[#F97316] text-white text-[15px] font-semibold rounded-full hover:bg-orange-600 transition">
-                Get Started Now
-              </button>
-            </Link>
+        </section>
+
+        {/* Key Features */}
+        <section id="features" className="py-[100px] px-4 bg-[#F9FAFB]">
+          <div className="max-w-[1200px] mx-auto">
+            <AnimateOnScroll className="text-center mb-16">
+              <p className="text-[13px] font-bold tracking-[1px] text-[#2563EB] uppercase">
+                Key Features
+              </p>
+              <h2 className="mt-4 text-[40px] font-bold text-[#111827]">
+                Everything You Need, Built In
+              </h2>
+              <p className="mt-4 text-[17px] leading-[1.6] text-[#4B5563] max-w-[620px] mx-auto">
+                Powerful tools designed to make field training management
+                effortless for everyone involved.
+              </p>
+            </AnimateOnScroll>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {features.map((feature, idx) => (
+                <AnimateOnScroll key={idx} delay={idx * 80}>
+                  <FeatureCard {...feature} />
+                </AnimateOnScroll>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+
+        {/* How Tadreeby Works */}
+        <section id="how-it-works" className="py-16 px-4 bg-white">
+          <div className="max-w-[1180px] mx-auto text-center">
+            <AnimateOnScroll>
+              <h2 className="text-[40px] font-bold text-[#111827]">
+                How Tadreeby Works
+              </h2>
+            </AnimateOnScroll>
+            <div className="mt-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+              {steps.map((step, idx) => (
+                <AnimateOnScroll
+                  key={step.number}
+                  delay={idx * 120}
+                  from="bottom"
+                >
+                  <StepCard {...step} />
+                </AnimateOnScroll>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section id="faq" className="py-[100px] px-4 bg-[#F9FAFB]">
+          <div className="max-w-[800px] mx-auto">
+            <AnimateOnScroll className="text-center mb-12">
+              <p className="text-[13px] font-bold tracking-[1px] text-[#2563EB] uppercase">
+                FAQ
+              </p>
+              <h2 className="mt-4 text-[40px] font-bold text-[#111827]">
+                Frequently Asked Questions
+              </h2>
+            </AnimateOnScroll>
+            <div className="space-y-3">
+              {faqs.map((faq, index) => (
+                <AnimateOnScroll key={index} delay={index * 60}>
+                  <FAQItem
+                    question={faq.question}
+                    answer={faq.answer}
+                    isOpen={openFAQ === index}
+                    onToggle={() => toggleFAQ(index)}
+                  />
+                </AnimateOnScroll>
+              ))}
+            </div>
+          </div>
+        </section>
+        {/* ============================================ */}
+        {/* NEW SECTION: For Universities & Companies     */}
+        {/* ============================================ */}
+        <section
+          className="py-[80px] px-4 bg-[#F0F5FF] relative"
+          id="for-universities-companies"
+        >
+          {/* Invisible anchors for header links */}
+          <span
+            id="universities"
+            className="absolute -top-24"
+            style={{ scrollMarginTop: "80px" }}
+          ></span>
+          <span
+            id="companies"
+            className="absolute -top-24"
+            style={{ scrollMarginTop: "80px" }}
+          ></span>
+
+          <div className="max-w-[1200px] mx-auto">
+            <AnimateOnScroll className="text-center mb-12">
+              <p className="text-[13px] font-bold tracking-[1px] text-[#2563EB] uppercase">
+                For Universities & Companies
+              </p>
+              <h2 className="mt-4 text-[40px] font-bold text-[#111827]">
+                Empowering Both Sides of the Internship
+              </h2>
+              <p className="mt-4 text-[17px] leading-[1.6] text-[#4B5563] max-w-[620px] mx-auto">
+                Whether you’re an academic institution or a business, Tadreeby
+                gives you the tools to manage internships seamlessly.
+              </p>
+            </AnimateOnScroll>
+
+            {/* Two-column layout: left (cards) / right (form) */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+              {/* Left column: University + Company cards stacked */}
+              <div className="flex flex-col gap-6">
+                {/* University Card */}
+                <AnimateOnScroll delay={0} from="left">
+                  <div className="bg-white border border-blue-200 rounded-3xl p-8 shadow-md hover:shadow-xl transition-shadow duration-300 h-full">
+                    <UniversityIcon className="w-12 h-12 text-[#1677FF] mb-4" />
+                    <h3 className="text-2xl font-bold text-[#111827] mb-3">
+                      For Universities
+                    </h3>
+                    <ul className="space-y-3 text-[15px] text-[#4B5563]">
+                      <li className="flex items-start gap-3">
+                        <span className="text-blue-600 text-lg">✓</span>
+                        <span>
+                          Streamline internship coordination across departments
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-blue-600 text-lg">✓</span>
+                        <span>
+                          Real‑time tracking of student progress and hours
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-blue-600 text-lg">✓</span>
+                        <span>
+                          Automated compliance reporting for accreditation
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-blue-600 text-lg">✓</span>
+                        <span>
+                          Customizable training plans aligned with your
+                          curriculum
+                        </span>
+                      </li>
+                    </ul>
+                    {/* No link – just information */}
+                  </div>
+                </AnimateOnScroll>
+
+                {/* Company Card */}
+                <AnimateOnScroll delay={100} from="left">
+                  <div className="bg-white border border-orange-200 rounded-3xl p-8 shadow-md hover:shadow-xl transition-shadow duration-300 h-full">
+                    <CompanyIcon className="w-12 h-12 text-[#F97316] mb-4" />
+                    <h3 className="text-2xl font-bold text-[#111827] mb-3">
+                      For Companies
+                    </h3>
+                    <ul className="space-y-3 text-[15px] text-[#4B5563]">
+                      <li className="flex items-start gap-3">
+                        <span className="text-orange-500 text-lg">✓</span>
+                        <span>
+                          Post unlimited internship openings with ease
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-orange-500 text-lg">✓</span>
+                        <span>
+                          Access a curated pool of qualified student talent
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-orange-500 text-lg">✓</span>
+                        <span>
+                          Manage applications, interviews, and onboarding
+                        </span>
+                      </li>
+                      <li className="flex items-start gap-3">
+                        <span className="text-orange-500 text-lg">✓</span>
+                        <span>
+                          Track intern performance and provide feedback
+                        </span>
+                      </li>
+                    </ul>
+                    {/* No link – just information */}
+                  </div>
+                </AnimateOnScroll>
+              </div>
+
+              {/* Right column: Contact Form */}
+              <AnimateOnScroll delay={200} from="right">
+                <div
+                  id="contact-form"
+                  className="bg-white border border-gray-200 rounded-3xl p-8 shadow-md hover:shadow-xl transition-shadow duration-300 h-full flex flex-col"
+                  style={{ scrollMarginTop: "80px" }}
+                >
+                  <h3 className="text-xl font-bold text-[#111827] mb-2">
+                    Get in Touch
+                  </h3>
+                  <p className="text-[14px] text-[#6B7280] mb-6">
+                    Interested? Send us a message and we’ll get back to you
+                    within 24 hours.
+                  </p>
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const form = e.target;
+                      const name = form.name.value;
+                      const email = form.email.value;
+                      const subject =
+                        form.subject.value || "Inquiry about Tadreeby";
+                      const message = form.message.value;
+                      const mailtoLink = `mailto:info@tadreeby.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`)}`;
+                      window.location.href = mailtoLink;
+                    }}
+                    className="space-y-4 flex-1"
+                  >
+                    <div>
+                      <label className="block text-sm font-medium text-[#374151] mb-1">
+                        Your Name
+                      </label>
+                      <input
+                        type="text"
+                        name="name"
+                        required
+                        className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-sm"
+                        placeholder="e.g. Ahmad Salameh"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-[#374151] mb-1">
+                        Email Address
+                      </label>
+                      <input
+                        type="email"
+                        name="email"
+                        required
+                        className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-sm"
+                        placeholder="you@example.com"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-[#374151] mb-1">
+                        Subject
+                      </label>
+                      <input
+                        type="text"
+                        name="subject"
+                        className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-sm"
+                        placeholder="Optional"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-[#374151] mb-1">
+                        Message
+                      </label>
+                      <textarea
+                        name="message"
+                        rows="4"
+                        required
+                        className="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-sm resize-none"
+                        placeholder="Tell us how we can help..."
+                      ></textarea>
+                    </div>
+                    <button
+                      type="submit"
+                      className="w-full py-3 bg-[#1677FF] hover:bg-[#0a5fc9] text-white font-semibold rounded-xl transition-colors duration-200 shadow-sm"
+                    >
+                      Send Message
+                    </button>
+                  </form>
+                  <p className="mt-3 text-xs text-[#9CA3AF] text-center">
+                    We’ll reply via email. All data is kept confidential.
+                  </p>
+                </div>
+              </AnimateOnScroll>
+            </div>
+          </div>
+        </section>
+        {/* CTA Section */}
+        <section className="py-[100px] px-4 bg-[#EEF3FE]">
+          <div className="max-w-[700px] mx-auto text-center">
+            <h2 className="text-[38px] font-bold text-[#111827]">
+              Ready to Start Your Journey?
+            </h2>
+            <p className="mt-4 text-[17px] leading-[1.6] text-[#6B7280]">
+              Join thousands of students, universities, and companies already
+              using Tadreeby to manage field training, the smart way.
+            </p>
+            <div className="mt-8">
+              <Link to="/register">
+                <button className="px-7 py-3.5 bg-[#F97316] text-white text-[15px] font-semibold rounded-full hover:bg-orange-600 transition">
+                  Get Started Now
+                </button>
+              </Link>
+            </div>
+          </div>
+        </section>
       </main>
 
       <Footer />

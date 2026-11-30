@@ -1,4 +1,11 @@
 import { Link, useLocation } from "react-router-dom";
+import LazyImage from "../components/LazyImage";
+import {
+  EnvelopeIcon,
+  LinkedInIcon,
+  WhatsAppSmallIcon,
+  TadreebyLogoIcon,
+} from "../components/landing/LandingIcons";
 
 export function Footer() {
   const location = useLocation();
@@ -45,14 +52,7 @@ export function Footer() {
             <div className="grid grid-cols-1 md:grid-cols-5 gap-8">
               <div className="col-span-1">
                 <div>
-                  <picture>
-                    <img
-                      src="/assets/logo.svg"
-                      alt="Tadreeby Logo"
-                      width="47"
-                      height="30"
-                    />
-                  </picture>
+                  <TadreebyLogoIcon className="w-12 h-8" alt="Tadreeby Logo" />
                 </div>
                 <p className="mt-4 text-[14px] leading-[1.55] text-[#6B7280] max-w-[280px]">
                   Smart Field Training & Internship Management Platform for
@@ -147,31 +147,19 @@ export function Footer() {
                 <div className="mt-4 space-y-3 text-[14px] text-[#6B7280]">
                   <div className="flex items-center gap-2">
                     <div className="w-6 h-6 bg-[#FFEDD4] rounded-full flex items-center justify-center">
-                      <img
-                        src="/assets/contact/email.svg"
-                        className="h-4 w-auto"
-                        alt="email-icon"
-                      />
+                      <EnvelopeIcon className="w-4 h-4" />
                     </div>
                     <span>info@tadreeby.com</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <div className="w-6 h-6 bg-[#DBEAFE] rounded-full flex items-center justify-center">
-                      <img
-                        src="/assets/contact/linkedin.svg"
-                        className="h-3 w-auto"
-                        alt="linkedin-icon"
-                      />
+                      <LinkedInIcon className="w-3 h-3" />
                     </div>
                     <span>Tadreeby | تدريبي</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <div className="w-6 h-6 bg-[#DCFCE7] rounded-full flex items-center justify-center">
-                      <img
-                        src="/assets/contact/wa.svg"
-                        className="h-3 w-auto"
-                        alt="wa-icon"
-                      />
+                      <WhatsAppSmallIcon className="w-3 h-3" />
                     </div>
                     <span>+970 567 294 381</span>
                   </div>

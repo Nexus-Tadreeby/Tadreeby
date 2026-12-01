@@ -1,6 +1,7 @@
 // src/contexts/AuthContext.jsx
 import { createContext, useContext, useState } from "react";
 import { clearApiCache } from "../services/apiCache";
+import { setCookie, removeCookie } from "../utils/cookies";
 
 const AuthContext = createContext(null);
 
@@ -13,16 +14,16 @@ export function AuthProvider({ children }) {
   const login = (userData, accessToken, refreshToken) => {
     clearApiCache();
     localStorage.setItem("user", JSON.stringify(userData));
-    localStorage.setItem("accessToken", accessToken);
-    localStorage.setItem("refreshToken", refreshToken);
+    setCookie("accessToken", accessToken);
+    setCookie("refreshToken", refreshToken);
     setUser(userData);
   };
 
   const logout = () => {
     clearApiCache();
     localStorage.removeItem("user");
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
+    removeCookie("accessToken");
+    removeCookie("refreshToken");
     setUser(null);
   };
 

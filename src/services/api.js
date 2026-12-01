@@ -2,6 +2,8 @@
 // const API_BASE_URL = 'https://tadreeby-api.onrender.com';
 export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:6060';
 
+import { getCookie, removeCookie } from '../utils/cookies';
+
 // Shared GET cache for every role (implementation lives in ./apiCache so the
 // entry bundle does not have to load this whole API client).
 import {
@@ -82,7 +84,7 @@ export { clearApiCache };
 // };
 
 export const apiRequest = async (endpoint, options = {}) => {
-  const token = localStorage.getItem('accessToken');
+  const token = getCookie('accessToken');
   const method = (options.method || 'GET').toUpperCase();
   const shouldCache = method === 'GET' && !options.signal && options.cache !== false;
   const cacheKey = getCacheKey(endpoint, token);
@@ -140,8 +142,8 @@ export const apiRequest = async (endpoint, options = {}) => {
 
     // ✅ Handle 401 Unauthorized – token expired/invalid
     if (response.status === 401 && !isLoginRequest) {
-      localStorage.removeItem('accessToken');
-      localStorage.removeItem('refreshToken');
+      removeCookie('accessToken');
+      removeCookie('refreshToken');
       localStorage.removeItem('user');
       window.location.href = '/login';
       throw new Error('Session expired. Please log in again.');

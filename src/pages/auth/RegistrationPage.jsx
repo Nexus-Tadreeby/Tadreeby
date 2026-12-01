@@ -429,6 +429,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Footer } from "../../layout/Footer";
+import { Navbar } from "../../layout/Navbar";
 import { StepIndicator } from "../../components/navigation/StepIndicator";
 import { Step1 } from "../../components/steps/Step1";
 import { Step2 } from "../../components/steps/Step2";
@@ -788,7 +789,9 @@ export function RegistrationPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-orange-50/60 flex flex-col justify-between relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-orange-50/60 flex flex-col justify-between relative overflow-hidden pt-24">
+      <Navbar />
+
       {/* Ambient background glows */}
       <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-blue-400/10 blur-[100px] pointer-events-none animate-pulse-subtle" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-orange-400/10 blur-[100px] pointer-events-none animate-pulse-subtle" />

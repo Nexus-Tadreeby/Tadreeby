@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Footer } from "../../layout/Footer";
+import { Navbar } from "../../layout/Navbar";
 import { Button } from "../../components/common/Button";
 import { InputField } from "../../components/common/InputField";
 import { Label } from "../../components/common/Label";
@@ -100,7 +101,9 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-orange-50/60 flex flex-col items-center justify-center px-4 py-8 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-orange-50/60 flex flex-col items-center justify-center px-4 pt-24 pb-8 relative overflow-hidden">
+      <Navbar />
+
       {/* Ambient background glows with pulse animation */}
       <div className="absolute top-[-10%] left-[-10%] w-[40vw] h-[40vw] rounded-full bg-blue-400/10 blur-[100px] pointer-events-none animate-pulse-subtle" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] rounded-full bg-orange-400/10 blur-[100px] pointer-events-none animate-pulse-subtle" />

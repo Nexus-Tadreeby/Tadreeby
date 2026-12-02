@@ -55,13 +55,13 @@ export const registrationSchema = z.object({
 });
 
 const INITIAL_STATE = {
-  firstName: "",
-  lastName: "",
-  email: "",
-  phone: "",
-  password: "",
-  confirmPassword: "",
-  nationalId: "",
+  firstName: "as",
+  lastName: "sa",
+  email: "abood211957@outlook.com",
+  phone: "0567739413",
+  password: "U23yWA5kKqwGPrY@",
+  confirmPassword: "U23yWA5kKqwGPrY@",
+  nationalId: "999999999",
   studentNumber: "",
   universityID: "",
   specialization: "",

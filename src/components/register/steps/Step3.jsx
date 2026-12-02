@@ -49,7 +49,7 @@ const CircleProgress = ({ percentage, size = 48 }) => {
   );
 };
 
-export function Step3({ formik }) {
+export default function Step3({ formik }) {
   const { values, errors, setFieldValue, setFieldError } = formik;
   const { verificationFile, agreed } = values;
 

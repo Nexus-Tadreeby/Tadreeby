@@ -188,7 +188,7 @@ export function RegistrationPage() {
     const startedAt = Date.now();
     setError(null);
     setIsLoading(true);
-
+    console.log(values);
     try {
       if (!values.verificationFile) {
         setFieldError(

@@ -12,35 +12,16 @@ import { authAPI } from "../../../services/api";
 import { registrationSchema } from "../../../schema/registration";
 import { useUniversities } from "../../../hooks/useUniversities";
 import { useMajors } from "../../../hooks/useMajors";
-
-// const UNIVERSITIES = [
-//   { id: 1, name: "Al Azhar University - Gaza" },
-//   { id: 2, name: "Islamic University of Gaza" },
-//   { id: 3, name: "Al-Aqsa University" },
-//   { id: 4, name: "University of Palestine" },
-//   { id: 5, name: "Gaza University" },
-//   { id: 6, name: "Israa University" },
-//   { id: 7, name: "Al-Quds Open University" },
-//   { id: 8, name: "University College of Applied Sciences (UCAS)" },
-// ];
-
-const SPECIALIZATIONS = [
-  "Computer Science",
-  "Software Engineering",
-  "Information Technology",
-  "Cybersecurity",
-  "Data Science",
-  "Artificial Intelligence",
-  "Network Engineering",
-];
+import { useQueryClient } from "@tanstack/react-query";
 
 /**
  * @param {{formik: any}} param0
  * @returns
  */
-export function Step2({ formik }) {
+export default function Step2({ formik }) {
   const { values, errors, setFieldValue, setFieldError } = formik;
   const { studentNumber, universityID, specialization } = values;
+  const queryClient = useQueryClient();
 
   const {
     data: universities,
@@ -60,6 +41,11 @@ export function Step2({ formik }) {
   const [isCheckingStudentNumber, setIsCheckingStudentNumber] = useState(false);
 
   const handleChange = (field, value) => {
+    if (field === "universityID") {
+      console.log("universityID changed");
+      queryClient.cancelQueries({ queryKey: ["majors"] });
+    }
+
     setFieldValue(field, value);
 
     // Validate the changed field immediately using Zod

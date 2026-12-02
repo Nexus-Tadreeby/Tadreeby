@@ -4,7 +4,8 @@ import { universitiesAPI } from "../services/api";
 export const useMajors = (universityId, options = {}) => {
   return useQuery({
     queryKey: ["majors", universityId],
-    queryFn: () => universitiesAPI.getMajors(universityId),
+    queryFn: ({ signal }) =>
+      universitiesAPI.getMajors(universityId, true, { signal }),
     enabled: !!universityId,
     select: (response) => {
       if (!response?.success || !Array.isArray(response.data)) return [];

@@ -239,13 +239,12 @@ export const universitiesAPI = {
       method: "GET",
     });
   },
-  getMajors: async (universityId, isActive = true) => {
-    return apiRequest(
-      `/majors?universityId=${universityId}&isActive=${isActive}`,
-      {
-        method: "GET",
-      },
-    );
+  getMajors: async (universityId, isActive = true, { signal } = {}) => {
+    const params = new URLSearchParams({
+      universityId: String(universityId),
+      isActive: String(isActive),
+    });
+    return apiRequest(`/majors?${params}`, { method: "GET", signal });
   },
 };
 

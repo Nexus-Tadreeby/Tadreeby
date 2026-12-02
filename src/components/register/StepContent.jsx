@@ -1,9 +1,9 @@
-import { Step1 } from "./steps/Step1";
-import { Step2 } from "./steps/Step2";
-import { Step3 } from "./steps/Step3";
+import React from "react";
 
+const Step1 = React.lazy(() => import("./steps/Step1"));
+const Step2 = React.lazy(() => import("./steps/Step2"));
+const Step3 = React.lazy(() => import("./steps/Step3"));
 /**
- *
  * @param {{formik: object, isTransitioning: boolean, step: number, isLoading: boolean}} param0
  * @returns
  */
@@ -19,13 +19,15 @@ function StepContent({ formik, isTransitioning, step, isLoading }) {
             isTransitioning ? "opacity-0" : "opacity-100"
           }`}
         >
-          {
+          <React.Suspense fallback="loading">
             {
-              1: <Step1 formik={formik} />,
-              2: <Step2 formik={formik} />,
-              3: <Step3 formik={formik} />,
-            }[step || 1]
-          }
+              {
+                1: <Step1 formik={formik} />,
+                2: <Step2 formik={formik} />,
+                3: <Step3 formik={formik} />,
+              }[step || 1]
+            }
+          </React.Suspense>
         </div>
 
         {/* Loading overlay – only shown during transitions */}

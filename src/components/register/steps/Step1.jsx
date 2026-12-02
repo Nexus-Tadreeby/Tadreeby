@@ -15,11 +15,10 @@ import { authAPI } from "../../../services/api";
 import { registrationSchema } from "../../../schema/registration";
 
 /**
- *
  * @param {{formik: any}} param0
  * @returns
  */
-export function Step1({ formik }) {
+export default function Step1({ formik }) {
   const { values, errors, setFieldValue, setFieldError } = formik;
   const {
     firstName,
@@ -166,6 +165,7 @@ export function Step1({ formik }) {
   }, [nationalId]);
 
   const getFieldStatus = (field) => {
+    setFieldError("email", "");
     if (field === "email") {
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "idle";
       if (isCheckingEmail) return "checking";

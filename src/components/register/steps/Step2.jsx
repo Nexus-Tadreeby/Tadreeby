@@ -10,17 +10,19 @@ import {
 } from "../../common/Icons";
 import { authAPI } from "../../../services/api";
 import { registrationSchema } from "../../../schema/registration";
+import { useUniversities } from "../../../hooks/useUniversities";
+import { useMajors } from "../../../hooks/useMajors";
 
-const UNIVERSITIES = [
-  { id: 1, name: "Al Azhar University - Gaza" },
-  { id: 2, name: "Islamic University of Gaza" },
-  { id: 3, name: "Al-Aqsa University" },
-  { id: 4, name: "University of Palestine" },
-  { id: 5, name: "Gaza University" },
-  { id: 6, name: "Israa University" },
-  { id: 7, name: "Al-Quds Open University" },
-  { id: 8, name: "University College of Applied Sciences (UCAS)" },
-];
+// const UNIVERSITIES = [
+//   { id: 1, name: "Al Azhar University - Gaza" },
+//   { id: 2, name: "Islamic University of Gaza" },
+//   { id: 3, name: "Al-Aqsa University" },
+//   { id: 4, name: "University of Palestine" },
+//   { id: 5, name: "Gaza University" },
+//   { id: 6, name: "Israa University" },
+//   { id: 7, name: "Al-Quds Open University" },
+//   { id: 8, name: "University College of Applied Sciences (UCAS)" },
+// ];
 
 const SPECIALIZATIONS = [
   "Computer Science",
@@ -33,13 +35,24 @@ const SPECIALIZATIONS = [
 ];
 
 /**
- *
  * @param {{formik: any}} param0
  * @returns
  */
 export function Step2({ formik }) {
   const { values, errors, setFieldValue, setFieldError } = formik;
   const { studentNumber, universityID, specialization } = values;
+
+  const {
+    data: universities,
+    isLoading: loadingUniversities,
+    error: errUniversities,
+  } = useUniversities();
+
+  const {
+    data: majors,
+    isLoading: loadingMajors,
+    error: errMajors,
+  } = useMajors(universityID);
 
   const [liveCheckErrors, setLiveCheckErrors] = useState({});
   const [studentNumberAvailability, setStudentNumberAvailability] =
@@ -183,11 +196,21 @@ export function Step2({ formik }) {
             } bg-white text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none transition font-['Inter']`}
           >
             <option value="">Select University</option>
-            {UNIVERSITIES.map((u) => (
-              <option key={u.id} value={u.id}>
-                {u.name}
+            {loadingUniversities ? (
+              <option value="" disabled>
+                Loading universities...
               </option>
-            ))}
+            ) : universities.length === 0 && errUniversities ? (
+              <option value="" disabled>
+                No universities to show
+              </option>
+            ) : (
+              universities?.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.name}
+                </option>
+              ))
+            )}
           </select>
           <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
             <ChevronDown />
@@ -218,9 +241,25 @@ export function Step2({ formik }) {
             } bg-white text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 appearance-none transition font-['Inter']`}
           >
             <option value="">Select your specialization</option>
-            {SPECIALIZATIONS.map((s) => (
-              <option key={s}>{s}</option>
-            ))}
+            {!universityID ? (
+              <option value="" disabled>
+                Select a university first
+              </option>
+            ) : loadingMajors ? (
+              <option value="" disabled>
+                Loading majors...
+              </option>
+            ) : majors.length === 0 && errMajors ? (
+              <option value="" disabled>
+                No majors to show
+              </option>
+            ) : (
+              majors?.map((m) => (
+                <option key={m.id} value={m.id}>
+                  {m.name}
+                </option>
+              ))
+            )}
           </select>
           <span className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
             <ChevronDown />

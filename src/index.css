@@ -30,7 +30,8 @@
   font-family: "Inter";
   font-style: italic;
   font-weight: 500;
-  src: url("/assets/fonts/inter/inter-v20-latin-500italic.woff2") format("woff2");
+  src: url("/assets/fonts/inter/inter-v20-latin-500italic.woff2")
+    format("woff2");
 }
 /* inter-600 - latin */
 @font-face {
@@ -46,7 +47,8 @@
   font-family: "Inter";
   font-style: italic;
   font-weight: 600;
-  src: url("/assets/fonts/inter/inter-v20-latin-600italic.woff2") format("woff2");
+  src: url("/assets/fonts/inter/inter-v20-latin-600italic.woff2")
+    format("woff2");
 }
 /* inter-700 - latin */
 @font-face {
@@ -62,7 +64,8 @@
   font-family: "Inter";
   font-style: italic;
   font-weight: 700;
-  src: url("/assets/fonts/inter/inter-v20-latin-700italic.woff2") format("woff2");
+  src: url("/assets/fonts/inter/inter-v20-latin-700italic.woff2")
+    format("woff2");
 }
 /* inter-800 - latin */
 @font-face {
@@ -78,7 +81,8 @@
   font-family: "Inter";
   font-style: italic;
   font-weight: 800;
-  src: url("/assets/fonts/inter/inter-v20-latin-800italic.woff2") format("woff2");
+  src: url("/assets/fonts/inter/inter-v20-latin-800italic.woff2")
+    format("woff2");
 }
 /* inter-900 - latin */
 @font-face {
@@ -237,6 +241,26 @@
 /* Animations & Modern Design Enhancements                     */
 /* ============================================================ */
 
+@keyframes popOut {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -358,6 +382,14 @@
   50% {
     transform: translateY(10px);
   }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-pop-out {
+  animation: popOut 0.3s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
 }
 
 .animate-float {

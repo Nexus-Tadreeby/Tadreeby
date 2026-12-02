@@ -1,5 +1,5 @@
-import { useState, useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Formik } from "formik";
 import { Footer } from "../../layout/Footer";
 import { Navbar } from "../../layout/Navbar";
@@ -8,6 +8,7 @@ import { Button } from "../../components/common/Button";
 import {
   ArrowLeft,
   ArrowRight,
+  LoadingSpinner,
   SuccessIcon,
 } from "../../components/common/Icons";
 import { authAPI } from "../../services/api";
@@ -93,21 +94,80 @@ const STEP_FIELDS = {
   3: ["agreed"],
 };
 
+const getInitialStep = () => {
+  if (typeof window === "undefined") return 1;
+  const s = new URLSearchParams(window.location.search).get("step");
+  const n = s ? parseInt(s, 10) : 1;
+  return n >= 1 && n <= 3 ? n : 1;
+};
+
 export function RegistrationPage() {
   const navigate = useNavigate();
+  const [, setSearchParams] = useSearchParams();
   const { login } = useAuth();
   const { showToast } = useToast();
-  const [step, setStep] = useState(1);
+  const [step, setStep] = useState(getInitialStep);
   const [submitted, setSubmitted] = useState(false);
+  const [submittedFirstName, setSubmittedFirstName] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const formikRef = useRef(null);
 
+  const updateUrlStep = useCallback(
+    (nextStep) => {
+      setSearchParams((prev) => {
+        const next = new URLSearchParams(prev);
+        next.set("step", String(nextStep));
+        return next;
+      });
+    },
+    [setSearchParams],
+  );
+
+  // Warn before leaving with unsaved changes
+  useEffect(() => {
+    const onBeforeUnload = (e) => {
+      const dirty = formikRef.current && formikRef.current.dirty;
+      if (dirty) {
+        e.preventDefault();
+        e.returnValue = "";
+        return "";
+      }
+    };
+    window.addEventListener("beforeunload", onBeforeUnload);
+    return () => {
+      window.removeEventListener("beforeunload", onBeforeUnload);
+    };
+  }, []);
+
+  // Prevent skipping steps via URL manipulation: ensure every previous step
+  // passes Zod validation before allowing the current step to render.
+  useEffect(() => {
+    const f = formikRef.current;
+    if (!f) return;
+
+    for (let s = 1; s < step; s++) {
+      const fields = STEP_FIELDS[s] || [];
+      const partialSchema = registrationSchema.pick(
+        Object.fromEntries(fields.map((fd) => [fd, true])),
+      );
+      try {
+        partialSchema.parse(f.values);
+      } catch {
+        setStep(s);
+        updateUrlStep(s);
+        setError("Please complete the previous steps first.");
+        return;
+      }
+    }
+  }, [step, updateUrlStep]);
+
   const handleReset = () => {
     setSubmitted(false);
     setError(null);
     setStep(1);
+    updateUrlStep(1);
     if (formikRef.current) {
       formikRef.current.resetForm();
     }
@@ -179,6 +239,7 @@ export function RegistrationPage() {
         localStorage.setItem("sessionId", response.sessionId);
       }
 
+      setSubmittedFirstName(values.firstName);
       setSubmitted(true);
       navigate("/student/profile", {
         replace: true,
@@ -297,8 +358,10 @@ export function RegistrationPage() {
 
     if (step < 3) {
       setIsTransitioning(true);
+      const nextStep = step + 1;
       setTimeout(() => {
-        setStep((s) => s + 1);
+        setStep(nextStep);
+        updateUrlStep(nextStep);
         setIsTransitioning(false);
       }, 300);
     } else {
@@ -308,8 +371,10 @@ export function RegistrationPage() {
 
   const handleBack = () => {
     setIsTransitioning(true);
+    const nextStep = step - 1;
     setTimeout(() => {
-      setStep((s) => s - 1);
+      setStep(nextStep);
+      updateUrlStep(nextStep);
       setError(null);
       setIsTransitioning(false);
     }, 300);
@@ -330,7 +395,7 @@ export function RegistrationPage() {
   if (submitted) {
     return (
       <SuccessScreen
-        data={{ firstName: formikRef.current?.values.firstName }}
+        data={{ firstName: submittedFirstName }}
         onReset={handleReset}
       />
     );
@@ -439,53 +504,9 @@ export function RegistrationPage() {
             </main>
 
             <Footer />
-
-            <style>{`
-              @keyframes popOut {
-                0% {
-                  opacity: 0;
-                  transform: scale(0.95);
-                }
-                100% {
-                  opacity: 1;
-                  transform: scale(1);
-                }
-              }
-              .animate-pop-out {
-                animation: popOut 0.3s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
-              }
-              @keyframes fadeIn {
-                0% { opacity: 0; }
-                100% { opacity: 1; }
-              }
-              .animate-fade-in {
-                animation: fadeIn 0.2s ease-out forwards;
-              }
-            `}</style>
           </div>
         );
       }}
     </Formik>
-  );
-}
-
-function LoadingSpinner() {
-  return (
-    <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
-      <circle
-        className="opacity-25"
-        cx="12"
-        cy="12"
-        r="10"
-        stroke="currentColor"
-        strokeWidth="4"
-        fill="none"
-      />
-      <path
-        className="opacity-75"
-        fill="currentColor"
-        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-      />
-    </svg>
   );
 }

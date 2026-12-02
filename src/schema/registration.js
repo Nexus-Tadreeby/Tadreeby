@@ -19,6 +19,9 @@ export const registrationSchema = z.object({
   phone: z
     .string()
     .min(1, "Phone number is required")
+    .regex(/^(056|059)/, {
+      message: "Phone number must start with '056' or '059'",
+    })
     .regex(/^\d{10}$/, "Phone number must be exactly 10 digits"),
   password: z
     .string()

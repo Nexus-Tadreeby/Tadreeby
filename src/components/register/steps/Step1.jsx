@@ -12,13 +12,15 @@ import {
   CheckIcon,
 } from "../../common/Icons";
 import { authAPI } from "../../../services/api";
-import { registrationSchema } from "../../../schema/registration";
 
 /**
- * @param {{formik: any}} param0
+ * @param {{formik: any, onStep1Ready:boolean}} param0
  * @returns
  */
-export default function Step1({ formik }) {
+export default function Step1({
+  formik,
+  onStep1Ready,
+}) {
   const { values, errors, setFieldValue, setFieldError } = formik;
   const {
     firstName,
@@ -33,36 +35,29 @@ export default function Step1({ formik }) {
   const [showPass, setShowPass] = useState(false);
   const [showConfirmPass, setShowConfirmPass] = useState(false);
   const [liveCheckErrors, setLiveCheckErrors] = useState({});
-  const [emailAvailability, setEmailAvailability] = useState(null);
-  const [nationalIdAvailability, setNationalIdAvailability] = useState(null);
-  const [isCheckingEmail, setIsCheckingEmail] = useState(false);
-  const [isCheckingNationalId, setIsCheckingNationalId] = useState(false);
+  const [emailStatus, setEmailStatus] = useState("idle");
+  const [nationalIdStatus, setNationalIdStatus] = useState("idle");
+  const [suggestedEmail, setSuggestedEmail] = useState(null);
 
   const handleChange = (field, value) => {
     setFieldValue(field, value);
 
-    // Validate the changed field immediately using Zod
-    const fieldSchema = registrationSchema.shape[field];
-    if (fieldSchema) {
-      const result = fieldSchema.safeParse(value);
-      setFieldError(
-        field,
-        result.success ? "" : result.error.issues[0].message,
-      );
+    // Track live availability check errors separately (not Formik errors)
+    if (field === "email" || field === "nationalId") {
+      setLiveCheckErrors((prev) => ({ ...prev, [field]: null }));
     }
 
     // Re-validate confirmPassword when password changes
     if (field === "password") {
-      const confirmResult =
-        registrationSchema.shape.confirmPassword.safeParse(confirmPassword);
-      if (!confirmResult.success) {
-        setFieldError("confirmPassword", confirmResult.error.issues[0].message);
-      } else if (confirmPassword && value !== confirmPassword) {
-        setFieldError("confirmPassword", "Passwords do not match");
-      } else {
-        setFieldError("confirmPassword", "");
-      }
+      setLiveCheckErrors((prev) => ({ ...prev, confirmPassword: null }));
     }
+  };
+
+  const fillSuggestedEmail = () => {
+    if (!suggestedEmail) return;
+    setFieldValue("email", suggestedEmail);
+    setLiveCheckErrors((prev) => ({ ...prev, email: null }));
+    setSuggestedEmail(null);
   };
 
   const passwordChecks = {
@@ -88,96 +83,116 @@ export default function Step1({ formik }) {
 
   useEffect(() => {
     const emailValue = email?.trim();
+    const controller = new AbortController();
+
     if (!emailValue || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
-      setEmailAvailability(null);
+      setSuggestedEmail(null);
       setLiveCheckErrors((prev) => ({ ...prev, email: null }));
-      setIsCheckingEmail(false);
+      setEmailStatus("idle");
       return;
     }
 
-    let active = true;
-    setIsCheckingEmail(true);
+    setEmailStatus("checking");
     const timeout = setTimeout(async () => {
       try {
-        const result = await authAPI.checkEmailAvailability(emailValue);
-        if (!active) return;
-        const isAvailable = result?.available === true;
-        setEmailAvailability(isAvailable);
+        const result = await authAPI.checkEmailAvailability(emailValue, {
+          signal: controller.signal,
+        });
+        if (controller.signal.aborted) return;
+        const isAvailable = result?.status === "AVAILABLE";
+        setEmailStatus(isAvailable ? "pass" : "error");
+        setSuggestedEmail(result?.suggestedEmail || null);
         setLiveCheckErrors((prev) => ({
           ...prev,
           email: isAvailable
             ? null
             : result.message || "This email is already in use.",
         }));
+        setFieldError(
+          "email",
+          isAvailable ? "" : result.message || "This email is already in use.",
+        );
       } catch {
-        if (!active) return;
-        setEmailAvailability(null);
+        if (controller.signal.aborted) return;
+          setSuggestedEmail(null);
         setLiveCheckErrors((prev) => ({ ...prev, email: null }));
-      } finally {
-        if (active) setIsCheckingEmail(false);
       }
     }, 500);
 
     return () => {
-      active = false;
+      controller.abort();
       clearTimeout(timeout);
     };
   }, [email]);
 
   useEffect(() => {
     const nationalIdValue = nationalId?.trim();
+    const controller = new AbortController();
+
     if (!nationalIdValue || !/^\d{9}$/.test(nationalIdValue)) {
-      setNationalIdAvailability(null);
       setLiveCheckErrors((prev) => ({ ...prev, nationalId: null }));
-      setIsCheckingNationalId(false);
+      setNationalIdStatus("idle");
       return;
     }
 
-    let active = true;
-    setIsCheckingNationalId(true);
+    setNationalIdStatus("checking");
     const timeout = setTimeout(async () => {
       try {
         const result = await authAPI.checkNationalIdAvailability(
           Number(nationalIdValue),
+          { signal: controller.signal },
         );
-        if (!active) return;
+        if (controller.signal.aborted) return;
         const isAvailable = result?.available === true;
-        setNationalIdAvailability(isAvailable ? true : false);
+        setNationalIdStatus(isAvailable ? "pass" : "error");
         setLiveCheckErrors((prev) => ({
           ...prev,
           nationalId: isAvailable
             ? null
             : result.message || "This National ID is already in use.",
         }));
+        setFieldError(
+          "nationalId",
+          isAvailable
+            ? ""
+            : result.message || "This National ID is already in use.",
+        );
       } catch {
-        if (!active) return;
-        setNationalIdAvailability(null);
-        setLiveCheckErrors((prev) => ({ ...prev, nationalId: null }));
-      } finally {
-        if (active) setIsCheckingNationalId(false);
+        if (controller.signal.aborted) return;
+          setLiveCheckErrors((prev) => ({ ...prev, nationalId: null }));
       }
     }, 500);
 
     return () => {
-      active = false;
+      controller.abort();
       clearTimeout(timeout);
     };
   }, [nationalId]);
 
+  // Step 1 is ready only when both email and nationalId are verified available
+  useEffect(() => {
+    if (onStep1Ready) {
+      const ready =
+        emailStatus === "pass" && nationalIdStatus === "pass";
+      onStep1Ready(ready);
+    }
+  }, [emailStatus, nationalIdStatus, onStep1Ready]);
+
   const getFieldStatus = (field) => {
-    setFieldError("email", "");
     if (field === "email") {
       if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "idle";
-      if (isCheckingEmail) return "checking";
-      if (emailAvailability === true) return "success";
+      if (emailStatus === "checking") return "checking";
+      if (emailStatus === "pass") return "success";
+      if (emailStatus === "error") return "error";
       if (liveCheckErrors.email) return "error";
       return "idle";
     }
 
     if (field === "nationalId") {
       if (!nationalId || !/^\d{9}$/.test(nationalId)) return "idle";
-      if (isCheckingNationalId) return "checking";
-      if (nationalIdAvailability === true) return "success";
+      if (nationalIdStatus === "checking") return "checking";
+      if (nationalIdStatus === "pass") return "success";
+      if (nationalIdStatus === "error") return "error";
       if (liveCheckErrors.nationalId) return "error";
       return "idle";
     }
@@ -247,7 +262,7 @@ export default function Step1({ formik }) {
           maxLength={9}
           status={getFieldStatus("nationalId")}
         />
-        {isCheckingNationalId && (
+        {nationalIdStatus === "checking" && (
           <p className="text-xs text-blue-500 mt-1 font-['Inter']">
             Checking National ID...
           </p>
@@ -271,7 +286,7 @@ export default function Step1({ formik }) {
           onChange={(e) => handleChange("email", e.target.value)}
           status={getFieldStatus("email")}
         />
-        {isCheckingEmail && (
+        {emailStatus === "checking" && (
           <p className="text-xs text-blue-500 mt-1 font-['Inter']">
             Checking email availability...
           </p>
@@ -280,6 +295,14 @@ export default function Step1({ formik }) {
           <p className="text-xs text-red-500 mt-1 font-['Inter']">
             {getFieldError("email")}
           </p>
+        )}
+        {suggestedEmail && (
+          <button
+            onClick={fillSuggestedEmail}
+            className="mt-2 text-xs text-blue-600 underline font-['Inter'] hover:text-blue-800 transition px-3 py-1.5 bg-blue-50 rounded-lg hover:bg-blue-100"
+          >
+            Did you mean {suggestedEmail}? Use it
+          </button>
         )}
       </div>
 

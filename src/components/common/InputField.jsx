@@ -10,7 +10,7 @@ export function InputField({
   name,
   status = "idle",
 }) {
-  const renderStatusIcon = () => {
+  const renderStatusIcon = () => { 
     if (status === "checking") {
       return (
         <span className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-blue-200 bg-blue-50">

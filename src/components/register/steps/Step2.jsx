@@ -9,7 +9,6 @@ import {
   InfoIcon,
 } from "../../common/Icons";
 import { authAPI } from "../../../services/api";
-import { registrationSchema } from "../../../schema/registration";
 import { useUniversities } from "../../../hooks/useUniversities";
 import { useMajors } from "../../../hooks/useMajors";
 import { useQueryClient } from "@tanstack/react-query";
@@ -18,8 +17,8 @@ import { useQueryClient } from "@tanstack/react-query";
  * @param {{formik: any}} param0
  * @returns
  */
-export default function Step2({ formik }) {
-  const { values, errors, setFieldValue, setFieldError } = formik;
+export default function Step2({ formik, onStep2Ready }) {
+  const { values, errors, setFieldValue } = formik;
   const { studentNumber, universityID, specialization } = values;
   const queryClient = useQueryClient();
 
@@ -38,7 +37,7 @@ export default function Step2({ formik }) {
   const [liveCheckErrors, setLiveCheckErrors] = useState({});
   const [studentNumberAvailability, setStudentNumberAvailability] =
     useState(null);
-  const [isCheckingStudentNumber, setIsCheckingStudentNumber] = useState(false);
+  const [studentNumberStatus, setStudentNumberStatus] = useState("idle");
 
   const handleChange = (field, value) => {
     if (field === "universityID") {
@@ -48,20 +47,16 @@ export default function Step2({ formik }) {
 
     setFieldValue(field, value);
 
-    // Validate the changed field immediately using Zod
-    const fieldSchema = registrationSchema.shape[field];
-    if (fieldSchema) {
-      const result = fieldSchema.safeParse(value);
-      setFieldError(
-        field,
-        result.success ? "" : result.error.issues[0].message,
-      );
+    // Track live availability check errors separately (not Formik errors)
+    if (field === "studentNumber") {
+      setLiveCheckErrors((prev) => ({ ...prev, studentNumber: null }));
     }
   };
 
   useEffect(() => {
     const studentNumberValue = studentNumber?.trim();
     const universityId = universityID;
+    const controller = new AbortController();
 
     if (
       !studentNumberValue ||
@@ -72,21 +67,22 @@ export default function Step2({ formik }) {
     ) {
       setStudentNumberAvailability(null);
       setLiveCheckErrors((prev) => ({ ...prev, studentNumber: null }));
-      setIsCheckingStudentNumber(false);
+      setStudentNumberStatus("idle");
       return;
     }
 
-    let active = true;
-    setIsCheckingStudentNumber(true);
+    setStudentNumberStatus("checking");
     const timeout = setTimeout(async () => {
       try {
         const result = await authAPI.checkStudentNumberAvailability(
           Number(studentNumberValue),
           Number(universityId),
+          { signal: controller.signal },
         );
-        if (!active) return;
+        if (controller.signal.aborted) return;
         const isAvailable = result?.available === true;
         setStudentNumberAvailability(isAvailable ? true : false);
+        setStudentNumberStatus(isAvailable ? "pass" : "error");
         setLiveCheckErrors((prev) => ({
           ...prev,
           studentNumber: isAvailable
@@ -95,19 +91,28 @@ export default function Step2({ formik }) {
               "This student number is already in use for this university.",
         }));
       } catch {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         setStudentNumberAvailability(null);
         setLiveCheckErrors((prev) => ({ ...prev, studentNumber: null }));
-      } finally {
-        if (active) setIsCheckingStudentNumber(false);
+        setStudentNumberStatus("idle");
       }
     }, 500);
 
     return () => {
-      active = false;
+      controller.abort();
       clearTimeout(timeout);
     };
   }, [studentNumber, universityID]);
+
+  useEffect(() => {
+    if (onStep2Ready) {
+      const ready =
+        !!universityID &&
+        !!specialization &&
+        studentNumberStatus === "pass";
+      onStep2Ready(ready);
+    }
+  }, [universityID, specialization, studentNumberAvailability, onStep2Ready]);
 
   const getFieldStatus = (field) => {
     if (field === "studentNumber") {
@@ -122,8 +127,9 @@ export default function Step2({ formik }) {
       ) {
         return "idle";
       }
-      if (isCheckingStudentNumber) return "checking";
-      if (studentNumberAvailability === true) return "success";
+      if (studentNumberStatus === "checking") return "checking";
+      if (studentNumberStatus === "pass") return "success";
+      if (studentNumberStatus === "error") return "error";
       if (liveCheckErrors.studentNumber) return "error";
       return "idle";
     }
@@ -152,7 +158,7 @@ export default function Step2({ formik }) {
           maxLength={15}
           status={getFieldStatus("studentNumber")}
         />
-        {isCheckingStudentNumber && (
+        {studentNumberStatus === "checking" && (
           <p className="text-xs text-blue-500 mt-1 font-['Inter']">
             Checking student number...
           </p>

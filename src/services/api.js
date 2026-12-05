@@ -211,24 +211,27 @@ export const authAPI = {
     });
   },
 
-  checkEmailAvailability: async (email) => {
+  checkEmailAvailability: async (email, { signal } = {}) => {
     return apiRequest("/auth/check-email", {
       method: "POST",
       body: JSON.stringify({ email }),
+      signal,
     });
   },
 
-  checkNationalIdAvailability: async (personalID) => {
+  checkNationalIdAvailability: async (personalID, { signal } = {}) => {
     return apiRequest("/auth/check-national-id", {
       method: "POST",
       body: JSON.stringify({ personalID }),
+      signal,
     });
   },
 
-  checkStudentNumberAvailability: async (studentNumber, universityId) => {
+  checkStudentNumberAvailability: async (studentNumber, universityId, { signal } = {}) => {
     return apiRequest("/auth/check-student-number", {
       method: "POST",
       body: JSON.stringify({ studentNumber, universityId }),
+      signal,
     });
   },
 };

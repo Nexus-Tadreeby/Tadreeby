@@ -39,20 +39,36 @@ const buildRegistrationFormData = (values) => {
 
   formData.append("firstName", values.firstName.trim());
   formData.append("lastName", values.lastName.trim());
-  formData.append("personalID", String(parseInt(values.nationalId) || 0));
-  formData.append("studentNumber", String(parseInt(values.studentNumber) || 0));
+  formData.append("personalID", Number(values.nationalId));
+  formData.append("studentNumber", Number(values.studentNumber));
   formData.append("phone", values.phone || "");
   formData.append("email", values.email.trim().toLowerCase());
   formData.append("password", values.password);
   formData.append("confirmPassword", values.confirmPassword);
-  formData.append("universityId", String(parseInt(values.universityID) || 1));
-  formData.append("major", values.specialization || "");
+  formData.append("universityId", Number(values.universityID));
+  formData.append("majorId", Number(values.specialization));
 
   if (values.verificationFile) {
     formData.append("verificationDocument", values.verificationFile);
   }
-
   return formData;
+};
+
+// Formik validate adapter for Zod schema
+const validateForm = (values) => {
+  try {
+    registrationSchema.parse(values);
+    return {};
+  } catch (err) {
+    const errors = {};
+    err.issues.forEach((issue) => {
+      const field = issue.path[0];
+      if (field) {
+        errors[field] = issue.message;
+      }
+    });
+    return errors;
+  }
 };
 
 function SuccessScreen({ data, onReset }) {
@@ -112,6 +128,8 @@ export function RegistrationPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [step1Ready, setStep1Ready] = useState(false);
+  const [step2Ready, setStep2Ready] = useState(false);
   const formikRef = useRef(null);
 
   const updateUrlStep = useCallback(
@@ -166,6 +184,7 @@ export function RegistrationPage() {
   const handleReset = () => {
     setSubmitted(false);
     setError(null);
+    setSubmittedFirstName("");
     setStep(1);
     updateUrlStep(1);
     if (formikRef.current) {
@@ -188,7 +207,7 @@ export function RegistrationPage() {
     const startedAt = Date.now();
     setError(null);
     setIsLoading(true);
-    console.log(values);
+
     try {
       if (!values.verificationFile) {
         setFieldError(
@@ -212,13 +231,7 @@ export function RegistrationPage() {
 
       const formData = buildRegistrationFormData(values);
 
-      for (let [key, value] of formData.entries()) {
-        console.log(key, value);
-      }
-
       const response = await authAPI.registerStudent(formData);
-
-      console.log("✅ Registration successful:", response);
 
       await waitForMinimumLoaderDuration(startedAt);
 
@@ -286,9 +299,6 @@ export function RegistrationPage() {
           Object.entries(formErrors).forEach(([field, message]) => {
             setFieldError(field, message);
           });
-
-          console.log("📝 Field errors from backend:", fieldErrors);
-          console.log("📝 Mapped form errors:", formErrors);
         } else if (err.data.message) {
           errorMessage = err.data.message;
         } else {
@@ -297,6 +307,7 @@ export function RegistrationPage() {
       }
 
       setError(errorMessage);
+      showToast(errorMessage, "error");
     } finally {
       setIsLoading(false);
       setSubmitting(false);
@@ -324,6 +335,17 @@ export function RegistrationPage() {
           f.setFieldError(field, issue.message);
         }
       });
+    }
+
+    if (step === 1 && !step1Ready) {
+      setError("Please verify your email and National ID before continuing.");
+      return;
+    }
+    if (step === 2 && !step2Ready) {
+      setError(
+        "Please select a university and specialization, and verify your student number before continuing.",
+      );
+      return;
     }
 
     if (step === 3) {
@@ -407,7 +429,7 @@ export function RegistrationPage() {
       validateOnChange={true}
       validateOnBlur={true}
       validateOnMount={false}
-      validationSchema={registrationSchema}
+      validate={validateForm}
       onSubmit={handleSubmit}
       enableReinitialize
     >
@@ -444,6 +466,8 @@ export function RegistrationPage() {
                   isTransitioning={isTransitioning}
                   step={step}
                   isLoading={isLoading}
+                  onStep1Ready={setStep1Ready}
+                  onStep2Ready={setStep2Ready}
                 />
 
                 <div className="flex items-center mt-8">
@@ -479,6 +503,8 @@ export function RegistrationPage() {
                       disabled={
                         isTransitioning ||
                         isLoading ||
+                        (step === 1 && !step1Ready) ||
+                        (step === 2 && !step2Ready) ||
                         (step === 3 &&
                           (!formik.values.agreed ||
                             !formik.values.verificationFile))
